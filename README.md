@@ -7,6 +7,7 @@
 	<a target="_blank" href="#license" title="License: GPL v3"><img src="https://img.shields.io/badge/License-GPLv3-success.svg"></a>
 	<a target="_blank" href="https://www.python.org/downloads/" title="Python version"><img src="https://img.shields.io/badge/python-%3E=_3.11-success.svg"></a>
 	<a href="https://github.com/ParaLogicTech/crm/actions/workflows/server-tests.yml"><img src="https://github.com/ParaLogicTech/crm/actions/workflows/server-tests.yml/badge.svg?branch=version-15"></a>
+	<a href="https://codecov.io/gh/ParaLogicTech/crm"><img src="https://codecov.io/gh/ParaLogicTech/crm/branch/version-15/graph/badge.svg"></a>
 	<a href="https://github.com/ParaLogicTech/crm/actions/workflows/linters.yml"><img src="https://github.com/ParaLogicTech/crm/actions/workflows/linters.yml/badge.svg"></a>
 </div>
 

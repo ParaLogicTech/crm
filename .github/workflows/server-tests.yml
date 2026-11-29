@@ -175,7 +175,16 @@ jobs:
         working-directory: /home/runner/frappe-bench
         run: |
           bench --site test_site set-config allow_tests true
-          bench --site test_site run-tests --app crm
+          bench --site test_site run-tests --app crm --coverage
+
+      # Bench runs commands from sites/, so that's where coverage.xml is written.
+      # Not failing the job on upload errors: a Codecov outage shouldn't turn the tests red.
+      - name: Upload Coverage
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: /home/runner/frappe-bench/sites/coverage.xml
+          fail_ci_if_error: false
 
       # Only once the bench exists: an earlier failure has no bench output to show
       - name: Show bench output
