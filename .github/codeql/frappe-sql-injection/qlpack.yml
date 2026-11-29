@@ -1,0 +1,5 @@
+name: paralogic/frappe-sql-injection
+version: 0.0.1
+extractor: python
+dependencies:
+  codeql/python-all: "*"

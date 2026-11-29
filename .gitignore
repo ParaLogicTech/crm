@@ -9,3 +9,7 @@ __pycache__
 .idea/
 .vscode/
 dist/
+
+# CodeQL query test output
+*.actual
+*.testproj/

@@ -9,6 +9,7 @@
 	<a href="https://github.com/ParaLogicTech/crm/actions/workflows/server-tests.yml"><img src="https://github.com/ParaLogicTech/crm/actions/workflows/server-tests.yml/badge.svg?branch=version-15"></a>
 	<a href="https://codecov.io/gh/ParaLogicTech/crm"><img src="https://codecov.io/gh/ParaLogicTech/crm/branch/version-15/graph/badge.svg"></a>
 	<a href="https://github.com/ParaLogicTech/crm/actions/workflows/linters.yml"><img src="https://github.com/ParaLogicTech/crm/actions/workflows/linters.yml/badge.svg"></a>
+	<a href="https://github.com/ParaLogicTech/crm/actions/workflows/codeql.yml"><img src="https://github.com/ParaLogicTech/crm/actions/workflows/codeql.yml/badge.svg?branch=version-15"></a>
 </div>
 
 > [!IMPORTANT]
