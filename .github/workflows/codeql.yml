@@ -53,6 +53,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The queries read Link/Select fieldnames from this module, since the scan doesn't include DocType JSON
+      - name: List Link and Select fields
+        run: python3 .github/codeql/frappe-sql-injection/generate_field_types.py . > codeql_frappe_field_types.py
+
       - uses: github/codeql-action/init@v4
         with:
           tools: ${{ env.CODEQL_BUNDLE }}

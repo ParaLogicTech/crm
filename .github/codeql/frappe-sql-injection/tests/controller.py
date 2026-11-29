@@ -30,7 +30,7 @@ class Thing(Document):
 
 class OtherThing(StatusUpdater):
 	def validate(self):
-		frappe.db.sql(f"select * from tabX where a = '{self.status}'")  # BAD
+		frappe.db.sql(f"select * from tabX where a = '{self.remarks}'")  # BAD
 
 
 class SubThing(Thing):
@@ -45,3 +45,11 @@ class NotADocument:
 
 def update_party(doc):
 	frappe.db.sql(f"select * from tabParty where name = '{doc.party}'")  # BAD (document passed on)
+
+
+class LinkSelectThing(Document):
+	def validate(self):
+		frappe.db.sql(f"select * from tabX where status = '{self.status}'")  # BROAD (Select)
+		frappe.db.sql(f"select * from tabX where a = '{self.get('sales_person')}'")  # BROAD (Link)
+		for d in self.items:
+			frappe.db.sql(f"select * from tabX where a = '{d.sales_person}'")  # BROAD (Link, child row)

@@ -19,8 +19,8 @@ edges
 | controller.py:19:10:19:13 | ControlFlowNode for self | controller.py:19:10:19:19 | ControlFlowNode for Attribute | provenance | Config |
 | controller.py:19:10:19:19 | ControlFlowNode for Attribute | controller.py:16:54:16:69 | ControlFlowNode for Attribute() | provenance |  |
 | controller.py:32:15:32:18 | ControlFlowNode for self | controller.py:33:50:33:53 | ControlFlowNode for self | provenance |  |
-| controller.py:33:50:33:53 | ControlFlowNode for self | controller.py:33:50:33:60 | ControlFlowNode for Attribute | provenance | Config |
-| controller.py:33:50:33:60 | ControlFlowNode for Attribute | controller.py:33:17:33:63 | ControlFlowNode for Fstring | provenance |  |
+| controller.py:33:50:33:53 | ControlFlowNode for self | controller.py:33:50:33:61 | ControlFlowNode for Attribute | provenance | Config |
+| controller.py:33:50:33:61 | ControlFlowNode for Attribute | controller.py:33:17:33:64 | ControlFlowNode for Fstring | provenance |  |
 | controller.py:37:15:37:18 | ControlFlowNode for self | controller.py:38:50:38:53 | ControlFlowNode for self | provenance |  |
 | controller.py:38:50:38:53 | ControlFlowNode for self | controller.py:38:50:38:59 | ControlFlowNode for Attribute | provenance | Config |
 | controller.py:38:50:38:59 | ControlFlowNode for Attribute | controller.py:38:17:38:62 | ControlFlowNode for Fstring | provenance |  |
@@ -66,9 +66,9 @@ nodes
 | controller.py:19:10:19:13 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
 | controller.py:19:10:19:19 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
 | controller.py:32:15:32:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
-| controller.py:33:17:33:63 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| controller.py:33:17:33:64 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
 | controller.py:33:50:33:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
-| controller.py:33:50:33:60 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| controller.py:33:50:33:61 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
 | controller.py:37:15:37:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
 | controller.py:38:17:38:62 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
 | controller.py:38:50:38:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
@@ -102,7 +102,7 @@ subpaths
 | controller.py:9:17:9:89 | ControlFlowNode for Attribute() | controller.py:7:16:7:19 | ControlFlowNode for self | controller.py:9:17:9:89 | ControlFlowNode for Attribute() | This SQL query includes $@ without escaping. | controller.py:7:16:7:19 | ControlFlowNode for self | fields of this document |
 | controller.py:11:18:11:70 | ControlFlowNode for Fstring | controller.py:7:16:7:19 | ControlFlowNode for self | controller.py:11:18:11:70 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | controller.py:7:16:7:19 | ControlFlowNode for self | fields of this document |
 | controller.py:16:17:16:72 | ControlFlowNode for Fstring | controller.py:18:16:18:19 | ControlFlowNode for self | controller.py:16:17:16:72 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | controller.py:18:16:18:19 | ControlFlowNode for self | fields of this document |
-| controller.py:33:17:33:63 | ControlFlowNode for Fstring | controller.py:32:15:32:18 | ControlFlowNode for self | controller.py:33:17:33:63 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | controller.py:32:15:32:18 | ControlFlowNode for self | fields of this document |
+| controller.py:33:17:33:64 | ControlFlowNode for Fstring | controller.py:32:15:32:18 | ControlFlowNode for self | controller.py:33:17:33:64 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | controller.py:32:15:32:18 | ControlFlowNode for self | fields of this document |
 | controller.py:38:17:38:62 | ControlFlowNode for Fstring | controller.py:37:15:37:18 | ControlFlowNode for self | controller.py:38:17:38:62 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | controller.py:37:15:37:18 | ControlFlowNode for self | fields of this document |
 | controller.py:47:16:47:67 | ControlFlowNode for Fstring | controller.py:7:16:7:19 | ControlFlowNode for self | controller.py:47:16:47:67 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | controller.py:7:16:7:19 | ControlFlowNode for self | fields of this document |
 | hook_fns.py:5:16:5:68 | ControlFlowNode for Fstring | hook_fns.py:4:23:4:25 | ControlFlowNode for doc | hook_fns.py:5:16:5:68 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | hook_fns.py:4:23:4:25 | ControlFlowNode for doc | fields of this document |

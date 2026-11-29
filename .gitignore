@@ -13,3 +13,6 @@ dist/
 # CodeQL query test output
 *.actual
 *.testproj/
+
+# Generated in CI by .github/codeql/frappe-sql-injection/generate_field_types.py
+/codeql_frappe_field_types.py

@@ -162,3 +162,31 @@ string nonFieldAttribute() { result = ["doctype", "meta", "flags", "docstatus", 
 predicate isNonFieldAttributeRead(DataFlow::Node n) {
   n.(DataFlow::AttrRead).getAttributeName() = nonFieldAttribute()
 }
+
+/**
+ * A fieldname that is a Link, Dynamic Link or Select field in every DocType of the app, as listed in the generated
+ * `codeql_frappe_field_types` module (see `generate_field_types.py`).
+ */
+string linkOrSelectField() {
+  exists(AssignStmt a, StringLiteral s |
+    a.getEnclosingModule().getName().regexpMatch("(.*\\.)?codeql_frappe_field_types") and
+    a.getATarget().(Name).getId() = "LINK_OR_SELECT_FIELDS" and
+    s.getParentNode() = a.getValue() and
+    result = s.getText()
+  )
+}
+
+/**
+ * A read of a Link or Select field: `doc.<field>` or `doc.get("<field>")`. frappe checks these on save (a Link must
+ * name an existing record, a Select must be one of its options), but not fully: Select values are checked only
+ * after `validate`/`before_save` run, and record names may contain quotes. So the strict tier leaves them to the
+ * broad one.
+ */
+predicate isLinkOrSelectFieldRead(DataFlow::Node n) {
+  n.(DataFlow::AttrRead).getAttributeName() = linkOrSelectField()
+  or
+  exists(DataFlow::MethodCallNode c | c = n |
+    c.getMethodName() = "get" and
+    c.getArg(0).asExpr().(StringLiteral).getText() = linkOrSelectField()
+  )
+}

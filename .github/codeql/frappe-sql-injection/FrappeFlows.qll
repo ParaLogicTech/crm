@@ -30,7 +30,9 @@ module DocumentConfig implements DataFlow::ConfigSig {
 
   predicate isSink(DataFlow::Node n) { n instanceof FrappeSqlSink }
 
-  predicate isBarrier(DataFlow::Node n) { n instanceof FrappeSanitizer or isNonFieldAttributeRead(n) }
+  predicate isBarrier(DataFlow::Node n) {
+    n instanceof FrappeSanitizer or isNonFieldAttributeRead(n) or isLinkOrSelectFieldRead(n)
+  }
 
   predicate isAdditionalFlowStep(DataFlow::Node pred, DataFlow::Node succ) { frappeTaintStep(pred, succ) }
 }
