@@ -1,0 +1,56 @@
+edges
+| broad.py:6:2:6:10 | ControlFlowNode for territory | broad.py:7:23:7:75 | ControlFlowNode for Fstring | provenance |  |
+| broad.py:6:14:6:67 | ControlFlowNode for Attribute() | broad.py:6:2:6:10 | ControlFlowNode for territory | provenance |  |
+| broad.py:11:30:11:33 | ControlFlowNode for name | broad.py:12:85:12:88 | ControlFlowNode for name | provenance |  |
+| broad.py:12:56:12:89 | ControlFlowNode for Attribute() | broad.py:12:23:12:92 | ControlFlowNode for Fstring | provenance |  |
+| broad.py:12:85:12:88 | ControlFlowNode for name | broad.py:12:56:12:89 | ControlFlowNode for Attribute() | provenance | Config |
+| broad.py:16:2:16:4 | ControlFlowNode for doc | broad.py:17:56:17:58 | ControlFlowNode for doc | provenance |  |
+| broad.py:16:8:16:39 | ControlFlowNode for Attribute() | broad.py:16:2:16:4 | ControlFlowNode for doc | provenance |  |
+| broad.py:17:56:17:58 | ControlFlowNode for doc | broad.py:17:56:17:72 | ControlFlowNode for Attribute | provenance | Config |
+| broad.py:17:56:17:72 | ControlFlowNode for Attribute | broad.py:17:23:17:75 | ControlFlowNode for Fstring | provenance |  |
+| controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:52:55:52:58 | ControlFlowNode for self | provenance |  |
+| controller.py:52:55:52:58 | ControlFlowNode for self | controller.py:52:55:52:65 | ControlFlowNode for Attribute | provenance | Config |
+| controller.py:52:55:52:58 | ControlFlowNode for self | controller.py:53:50:53:53 | ControlFlowNode for self | provenance |  |
+| controller.py:52:55:52:65 | ControlFlowNode for Attribute | controller.py:52:17:52:68 | ControlFlowNode for Fstring | provenance |  |
+| controller.py:53:50:53:53 | ControlFlowNode for self | controller.py:53:50:53:73 | ControlFlowNode for Attribute() | provenance | dict.get |
+| controller.py:53:50:53:53 | ControlFlowNode for self | controller.py:54:12:54:15 | ControlFlowNode for self | provenance |  |
+| controller.py:53:50:53:73 | ControlFlowNode for Attribute() | controller.py:53:17:53:76 | ControlFlowNode for Fstring | provenance |  |
+| controller.py:54:7:54:7 | ControlFlowNode for d | controller.py:55:51:55:51 | ControlFlowNode for d | provenance |  |
+| controller.py:54:12:54:15 | ControlFlowNode for self | controller.py:54:12:54:21 | ControlFlowNode for Attribute | provenance | Config |
+| controller.py:54:12:54:21 | ControlFlowNode for Attribute | controller.py:54:7:54:7 | ControlFlowNode for d | provenance |  |
+| controller.py:55:51:55:51 | ControlFlowNode for d | controller.py:55:51:55:64 | ControlFlowNode for Attribute | provenance | Config |
+| controller.py:55:51:55:64 | ControlFlowNode for Attribute | controller.py:55:18:55:67 | ControlFlowNode for Fstring | provenance |  |
+nodes
+| broad.py:6:2:6:10 | ControlFlowNode for territory | semmle.label | ControlFlowNode for territory |
+| broad.py:6:14:6:67 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| broad.py:7:23:7:75 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| broad.py:11:30:11:33 | ControlFlowNode for name | semmle.label | ControlFlowNode for name |
+| broad.py:12:23:12:92 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| broad.py:12:56:12:89 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| broad.py:12:85:12:88 | ControlFlowNode for name | semmle.label | ControlFlowNode for name |
+| broad.py:16:2:16:4 | ControlFlowNode for doc | semmle.label | ControlFlowNode for doc |
+| broad.py:16:8:16:39 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| broad.py:17:23:17:75 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| broad.py:17:56:17:58 | ControlFlowNode for doc | semmle.label | ControlFlowNode for doc |
+| broad.py:17:56:17:72 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| controller.py:51:15:51:18 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| controller.py:52:17:52:68 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| controller.py:52:55:52:58 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| controller.py:52:55:52:65 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| controller.py:53:17:53:76 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| controller.py:53:50:53:53 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| controller.py:53:50:53:73 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| controller.py:54:7:54:7 | ControlFlowNode for d | semmle.label | ControlFlowNode for d |
+| controller.py:54:12:54:15 | ControlFlowNode for self | semmle.label | ControlFlowNode for self |
+| controller.py:54:12:54:21 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| controller.py:55:18:55:67 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| controller.py:55:51:55:51 | ControlFlowNode for d | semmle.label | ControlFlowNode for d |
+| controller.py:55:51:55:64 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+subpaths
+#select
+| broad.py:7:23:7:75 | ControlFlowNode for Fstring | broad.py:6:14:6:67 | ControlFlowNode for Attribute() | broad.py:7:23:7:75 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | broad.py:6:14:6:67 | ControlFlowNode for Attribute() | a value read from the database |
+| broad.py:12:23:12:92 | ControlFlowNode for Fstring | broad.py:11:30:11:33 | ControlFlowNode for name | broad.py:12:23:12:92 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | broad.py:11:30:11:33 | ControlFlowNode for name | request data |
+| broad.py:17:23:17:75 | ControlFlowNode for Fstring | broad.py:16:8:16:39 | ControlFlowNode for Attribute() | broad.py:17:23:17:75 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | broad.py:16:8:16:39 | ControlFlowNode for Attribute() | a value read from the database |
+| controller.py:52:17:52:68 | ControlFlowNode for Fstring | controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:52:17:52:68 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | controller.py:51:15:51:18 | ControlFlowNode for self | fields of this document |
+| controller.py:53:17:53:76 | ControlFlowNode for Fstring | controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:53:17:53:76 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | controller.py:51:15:51:18 | ControlFlowNode for self | fields of this document |
+| controller.py:55:18:55:67 | ControlFlowNode for Fstring | controller.py:51:15:51:18 | ControlFlowNode for self | controller.py:55:18:55:67 | ControlFlowNode for Fstring | This SQL query may include $@ without escaping. | controller.py:51:15:51:18 | ControlFlowNode for self | fields of this document |

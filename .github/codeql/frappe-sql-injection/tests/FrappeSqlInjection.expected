@@ -1,0 +1,112 @@
+edges
+| api.py:6:16:6:19 | ControlFlowNode for name | api.py:7:23:7:68 | ControlFlowNode for Fstring | provenance |  |
+| api.py:11:20:11:27 | ControlFlowNode for customer | api.py:12:18:12:25 | ControlFlowNode for customer | provenance |  |
+| api.py:12:2:12:5 | ControlFlowNode for cond | api.py:13:23:13:69 | ControlFlowNode for Attribute() | provenance |  |
+| api.py:12:9:12:26 | ControlFlowNode for get_cond() | api.py:12:2:12:5 | ControlFlowNode for cond | provenance |  |
+| api.py:12:18:12:25 | ControlFlowNode for customer | api.py:12:9:12:26 | ControlFlowNode for get_cond() | provenance |  |
+| api.py:12:18:12:25 | ControlFlowNode for customer | api.py:16:14:16:21 | ControlFlowNode for customer | provenance |  |
+| api.py:16:14:16:21 | ControlFlowNode for customer | api.py:17:9:17:48 | ControlFlowNode for Attribute() | provenance |  |
+| api.py:22:2:22:2 | ControlFlowNode for q | api.py:23:23:23:61 | ControlFlowNode for BinaryExpr | provenance |  |
+| api.py:22:6:22:21 | ControlFlowNode for Attribute | api.py:22:6:22:23 | ControlFlowNode for Attribute | provenance | Config |
+| api.py:22:6:22:23 | ControlFlowNode for Attribute | api.py:22:2:22:2 | ControlFlowNode for q | provenance |  |
+| api.py:59:25:59:27 | ControlFlowNode for txt | api.py:60:23:60:72 | ControlFlowNode for Fstring | provenance |  |
+| api.py:68:14:68:17 | ControlFlowNode for name | api.py:69:72:69:75 | ControlFlowNode for name | provenance |  |
+| api.py:69:67:69:76 | ControlFlowNode for cstr() | api.py:69:23:69:77 | ControlFlowNode for Attribute() | provenance |  |
+| api.py:69:72:69:75 | ControlFlowNode for name | api.py:69:67:69:76 | ControlFlowNode for cstr() | provenance | Config |
+| api.py:73:15:73:18 | ControlFlowNode for name | api.py:74:80:74:83 | ControlFlowNode for name | provenance |  |
+| api.py:74:67:74:84 | ControlFlowNode for Attribute() | api.py:74:23:74:85 | ControlFlowNode for Attribute() | provenance |  |
+| api.py:74:80:74:83 | ControlFlowNode for name | api.py:74:67:74:84 | ControlFlowNode for Attribute() | provenance | Config |
+| api.py:79:67:79:82 | ControlFlowNode for Attribute | api.py:79:67:79:91 | ControlFlowNode for Attribute() | provenance | dict.get |
+| api.py:79:67:79:91 | ControlFlowNode for Attribute() | api.py:79:23:79:92 | ControlFlowNode for Attribute() | provenance |  |
+| api.py:84:56:84:74 | ControlFlowNode for Attribute | api.py:84:23:84:82 | ControlFlowNode for Fstring | provenance |  |
+| api.py:95:32:95:39 | ControlFlowNode for sort_key | api.py:98:23:98:79 | ControlFlowNode for Fstring | provenance |  |
+| report/r1/r1.py:4:13:4:19 | ControlFlowNode for filters | report/r1/r1.py:5:22:5:28 | ControlFlowNode for filters | provenance |  |
+| report/r1/r1.py:5:22:5:28 | ControlFlowNode for filters | report/r1/r1.py:8:14:8:20 | ControlFlowNode for filters | provenance |  |
+| report/r1/r1.py:8:14:8:20 | ControlFlowNode for filters | report/r1/r1.py:9:30:9:36 | ControlFlowNode for filters | provenance |  |
+| report/r1/r1.py:9:2:9:11 | ControlFlowNode for conditions | report/r1/r1.py:10:23:10:66 | ControlFlowNode for Fstring | provenance |  |
+| report/r1/r1.py:9:15:9:37 | ControlFlowNode for get_conditions() | report/r1/r1.py:9:2:9:11 | ControlFlowNode for conditions | provenance |  |
+| report/r1/r1.py:9:30:9:36 | ControlFlowNode for filters | report/r1/r1.py:9:15:9:37 | ControlFlowNode for get_conditions() | provenance | dict.get |
+| report/r1/r1.py:9:30:9:36 | ControlFlowNode for filters | report/r1/r1.py:13:20:13:26 | ControlFlowNode for filters | provenance |  |
+| report/r1/r1.py:13:20:13:26 | ControlFlowNode for filters | report/r1/r1.py:15:5:15:11 | ControlFlowNode for filters | provenance |  |
+| report/r1/r1.py:15:5:15:11 | ControlFlowNode for filters | report/r1/r1.py:17:5:17:11 | ControlFlowNode for filters | provenance |  |
+| report/r1/r1.py:17:5:17:11 | ControlFlowNode for filters | report/r1/r1.py:18:45:18:51 | ControlFlowNode for filters | provenance |  |
+| report/r1/r1.py:18:3:18:12 | ControlFlowNode for conditions | report/r1/r1.py:19:9:19:18 | ControlFlowNode for conditions | provenance |  |
+| report/r1/r1.py:18:45:18:51 | ControlFlowNode for filters | report/r1/r1.py:18:45:18:64 | ControlFlowNode for Attribute() | provenance | dict.get |
+| report/r1/r1.py:18:45:18:64 | ControlFlowNode for Attribute() | report/r1/r1.py:18:3:18:12 | ControlFlowNode for conditions | provenance |  |
+| report/r2/r2.py:4:13:4:19 | ControlFlowNode for filters | report/r2/r2.py:5:25:5:37 | ControlFlowNode for BoolExpr | provenance |  |
+| report/r2/r2.py:5:2:5:8 | ControlFlowNode for filters | report/r2/r2.py:6:22:6:28 | ControlFlowNode for filters | provenance |  |
+| report/r2/r2.py:5:12:5:38 | ControlFlowNode for Attribute() | report/r2/r2.py:5:2:5:8 | ControlFlowNode for filters | provenance |  |
+| report/r2/r2.py:5:25:5:37 | ControlFlowNode for BoolExpr | report/r2/r2.py:5:12:5:38 | ControlFlowNode for Attribute() | provenance | Config |
+| report/r2/r2.py:6:22:6:28 | ControlFlowNode for filters | report/r2/r2.py:9:14:9:20 | ControlFlowNode for filters | provenance |  |
+| report/r2/r2.py:9:14:9:20 | ControlFlowNode for filters | report/r2/r2.py:11:60:11:66 | ControlFlowNode for filters | provenance |  |
+| report/r2/r2.py:11:60:11:66 | ControlFlowNode for filters | report/r2/r2.py:11:60:11:72 | ControlFlowNode for Attribute | provenance | Config |
+| report/r2/r2.py:11:60:11:72 | ControlFlowNode for Attribute | report/r2/r2.py:11:23:11:75 | ControlFlowNode for Fstring | provenance |  |
+nodes
+| api.py:6:16:6:19 | ControlFlowNode for name | semmle.label | ControlFlowNode for name |
+| api.py:7:23:7:68 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| api.py:11:20:11:27 | ControlFlowNode for customer | semmle.label | ControlFlowNode for customer |
+| api.py:12:2:12:5 | ControlFlowNode for cond | semmle.label | ControlFlowNode for cond |
+| api.py:12:9:12:26 | ControlFlowNode for get_cond() | semmle.label | ControlFlowNode for get_cond() |
+| api.py:12:18:12:25 | ControlFlowNode for customer | semmle.label | ControlFlowNode for customer |
+| api.py:13:23:13:69 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| api.py:16:14:16:21 | ControlFlowNode for customer | semmle.label | ControlFlowNode for customer |
+| api.py:17:9:17:48 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| api.py:22:2:22:2 | ControlFlowNode for q | semmle.label | ControlFlowNode for q |
+| api.py:22:6:22:21 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| api.py:22:6:22:23 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| api.py:23:23:23:61 | ControlFlowNode for BinaryExpr | semmle.label | ControlFlowNode for BinaryExpr |
+| api.py:59:25:59:27 | ControlFlowNode for txt | semmle.label | ControlFlowNode for txt |
+| api.py:60:23:60:72 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| api.py:68:14:68:17 | ControlFlowNode for name | semmle.label | ControlFlowNode for name |
+| api.py:69:23:69:77 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| api.py:69:67:69:76 | ControlFlowNode for cstr() | semmle.label | ControlFlowNode for cstr() |
+| api.py:69:72:69:75 | ControlFlowNode for name | semmle.label | ControlFlowNode for name |
+| api.py:73:15:73:18 | ControlFlowNode for name | semmle.label | ControlFlowNode for name |
+| api.py:74:23:74:85 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| api.py:74:67:74:84 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| api.py:74:80:74:83 | ControlFlowNode for name | semmle.label | ControlFlowNode for name |
+| api.py:79:23:79:92 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| api.py:79:67:79:82 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| api.py:79:67:79:91 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| api.py:84:23:84:82 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| api.py:84:56:84:74 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+| api.py:95:32:95:39 | ControlFlowNode for sort_key | semmle.label | ControlFlowNode for sort_key |
+| api.py:98:23:98:79 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| report/r1/r1.py:4:13:4:19 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r1/r1.py:5:22:5:28 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r1/r1.py:8:14:8:20 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r1/r1.py:9:2:9:11 | ControlFlowNode for conditions | semmle.label | ControlFlowNode for conditions |
+| report/r1/r1.py:9:15:9:37 | ControlFlowNode for get_conditions() | semmle.label | ControlFlowNode for get_conditions() |
+| report/r1/r1.py:9:30:9:36 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r1/r1.py:10:23:10:66 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| report/r1/r1.py:13:20:13:26 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r1/r1.py:15:5:15:11 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r1/r1.py:17:5:17:11 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r1/r1.py:18:3:18:12 | ControlFlowNode for conditions | semmle.label | ControlFlowNode for conditions |
+| report/r1/r1.py:18:45:18:51 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r1/r1.py:18:45:18:64 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| report/r1/r1.py:19:9:19:18 | ControlFlowNode for conditions | semmle.label | ControlFlowNode for conditions |
+| report/r2/r2.py:4:13:4:19 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r2/r2.py:5:2:5:8 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r2/r2.py:5:12:5:38 | ControlFlowNode for Attribute() | semmle.label | ControlFlowNode for Attribute() |
+| report/r2/r2.py:5:25:5:37 | ControlFlowNode for BoolExpr | semmle.label | ControlFlowNode for BoolExpr |
+| report/r2/r2.py:6:22:6:28 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r2/r2.py:9:14:9:20 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r2/r2.py:11:23:11:75 | ControlFlowNode for Fstring | semmle.label | ControlFlowNode for Fstring |
+| report/r2/r2.py:11:60:11:66 | ControlFlowNode for filters | semmle.label | ControlFlowNode for filters |
+| report/r2/r2.py:11:60:11:72 | ControlFlowNode for Attribute | semmle.label | ControlFlowNode for Attribute |
+subpaths
+| api.py:12:18:12:25 | ControlFlowNode for customer | api.py:16:14:16:21 | ControlFlowNode for customer | api.py:17:9:17:48 | ControlFlowNode for Attribute() | api.py:12:9:12:26 | ControlFlowNode for get_cond() |
+| report/r1/r1.py:9:30:9:36 | ControlFlowNode for filters | report/r1/r1.py:13:20:13:26 | ControlFlowNode for filters | report/r1/r1.py:19:9:19:18 | ControlFlowNode for conditions | report/r1/r1.py:9:15:9:37 | ControlFlowNode for get_conditions() |
+#select
+| api.py:7:23:7:68 | ControlFlowNode for Fstring | api.py:6:16:6:19 | ControlFlowNode for name | api.py:7:23:7:68 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:6:16:6:19 | ControlFlowNode for name | request data |
+| api.py:13:23:13:69 | ControlFlowNode for Attribute() | api.py:11:20:11:27 | ControlFlowNode for customer | api.py:13:23:13:69 | ControlFlowNode for Attribute() | This SQL query includes $@ without escaping. | api.py:11:20:11:27 | ControlFlowNode for customer | request data |
+| api.py:23:23:23:61 | ControlFlowNode for BinaryExpr | api.py:22:6:22:21 | ControlFlowNode for Attribute | api.py:23:23:23:61 | ControlFlowNode for BinaryExpr | This SQL query includes $@ without escaping. | api.py:22:6:22:21 | ControlFlowNode for Attribute | request data |
+| api.py:60:23:60:72 | ControlFlowNode for Fstring | api.py:59:25:59:27 | ControlFlowNode for txt | api.py:60:23:60:72 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:59:25:59:27 | ControlFlowNode for txt | request data |
+| api.py:69:23:69:77 | ControlFlowNode for Attribute() | api.py:68:14:68:17 | ControlFlowNode for name | api.py:69:23:69:77 | ControlFlowNode for Attribute() | This SQL query includes $@ without escaping. | api.py:68:14:68:17 | ControlFlowNode for name | request data |
+| api.py:74:23:74:85 | ControlFlowNode for Attribute() | api.py:73:15:73:18 | ControlFlowNode for name | api.py:74:23:74:85 | ControlFlowNode for Attribute() | This SQL query includes $@ without escaping. | api.py:73:15:73:18 | ControlFlowNode for name | request data |
+| api.py:79:23:79:92 | ControlFlowNode for Attribute() | api.py:79:67:79:82 | ControlFlowNode for Attribute | api.py:79:23:79:92 | ControlFlowNode for Attribute() | This SQL query includes $@ without escaping. | api.py:79:67:79:82 | ControlFlowNode for Attribute | request data |
+| api.py:84:23:84:82 | ControlFlowNode for Fstring | api.py:84:56:84:74 | ControlFlowNode for Attribute | api.py:84:23:84:82 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:84:56:84:74 | ControlFlowNode for Attribute | request data |
+| api.py:98:23:98:79 | ControlFlowNode for Fstring | api.py:95:32:95:39 | ControlFlowNode for sort_key | api.py:98:23:98:79 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | api.py:95:32:95:39 | ControlFlowNode for sort_key | request data |
+| report/r1/r1.py:10:23:10:66 | ControlFlowNode for Fstring | report/r1/r1.py:4:13:4:19 | ControlFlowNode for filters | report/r1/r1.py:10:23:10:66 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | report/r1/r1.py:4:13:4:19 | ControlFlowNode for filters | request data |
+| report/r2/r2.py:11:23:11:75 | ControlFlowNode for Fstring | report/r2/r2.py:4:13:4:19 | ControlFlowNode for filters | report/r2/r2.py:11:23:11:75 | ControlFlowNode for Fstring | This SQL query includes $@ without escaping. | report/r2/r2.py:4:13:4:19 | ControlFlowNode for filters | request data |

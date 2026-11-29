@@ -1,0 +1,10 @@
+name: CodeQL config
+
+queries:
+  - uses: ./.github/codeql/frappe-sql-injection
+
+paths-ignore:
+  # deliberately vulnerable test cases for the Frappe queries
+  - .github/codeql
+  # unit tests don't run on sites (Semgrep's frappe rules skip them too)
+  - "**/test_*.py"
