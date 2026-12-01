@@ -111,7 +111,10 @@ predicate frappeTaintStep(DataFlow::Node pred, DataFlow::Node succ) {
   exists(DataFlow::AttrRead r | pred = r.getObject() and succ = r)
 }
 
-/** The frappe base classes of DocType controllers. */
+/**
+ * Base classes of DocType controllers. Only the scanned app is in the database, so a class from a lower app
+ * can't be followed up to `Document` and has to be recognised here.
+ */
 API::Node documentClass() {
   result = frappe().getMember("model").getMember("document").getMember("Document")
   or
@@ -120,6 +123,36 @@ API::Node documentClass() {
   result = frappe().getMember("utils").getMember("status_updater").getMember("StatusUpdater")
   or
   result = frappe().getMember("website").getMember("website_generator").getMember("WebsiteGenerator")
+  or
+  result = lowerAppDocTypeController()
+}
+
+/**
+ * A DocType controller imported from another app, e.g. `from crm.crm.doctype.sales_person.sales_person import
+ * SalesPerson`: a class in a DocType's own module, named after the DocType's folder. Other classes in that module,
+ * such as error classes, don't match the name.
+ */
+API::Node lowerAppDocTypeController() {
+  exists(string mod, string folder, string cls |
+    result = importedModule(mod, 5).getMember(cls) and
+    folder = mod.regexpCapture("(.+\\.)?doctype\\.(\\w+)\\.(\\w+)", 2) and
+    folder = mod.regexpCapture("(.+\\.)?doctype\\.(\\w+)\\.(\\w+)", 3) and
+    cls.toLowerCase() = folder.replaceAll("_", "")
+  )
+}
+
+/**
+ * A module reached from an import, with its dotted path of `depth` parts (`crm.crm.doctype.lead.lead` is 5).
+ * The API graph has a node per top-level module only; deeper modules are members of their parent.
+ */
+private API::Node importedModule(string path, int depth) {
+  depth = 1 and result = API::moduleImport(path) and not path.matches("%.%")
+  or
+  exists(string parent, string name |
+    depth in [2 .. 5] and
+    result = importedModule(parent, depth - 1).getMember(name) and
+    path = parent + "." + name
+  )
 }
 
 /** A DocType controller: a class that extends a frappe Document class, directly or through other controllers. */
