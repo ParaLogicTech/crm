@@ -10,7 +10,7 @@ on:
     paths-ignore:
       - "**.md"
   schedule:
-    # Weekly, Sunday 00:00 UTC
+    # Weekly, Sunday 00:00 UTC, also to pick up changes to the queries
     - cron: "0 0 * * 0"
   workflow_dispatch:
 
@@ -26,22 +26,6 @@ env:
   CODEQL_BUNDLE: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-linux64.tar.gz
 
 jobs:
-  query-tests:
-    name: Frappe Query Tests
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install CodeQL
-        run: |
-          curl -sSfL "$CODEQL_BUNDLE" | tar -xz -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/codeql" >> "$GITHUB_PATH"
-
-      - name: Run query tests
-        run: codeql test run .github/codeql/frappe-sql-injection/tests
-
   analyze:
     name: Analyze Python
     runs-on: ubuntu-24.04
@@ -53,9 +37,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # The queries read Link/Select fieldnames from this module, since the scan doesn't include DocType JSON
+      # The queries read Link/Select fieldnames from this module, since the scan doesn't include DocType JSON.
+      # The script lives with the queries; it's kept out of the source folder so it isn't scanned.
       - name: List Link and Select fields
-        run: python3 .github/codeql/frappe-sql-injection/generate_field_types.py . > codeql_frappe_field_types.py
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/generate_field_types.py" \
+            https://raw.githubusercontent.com/ParaLogicTech/frappe-codeql/main/frappe-sql-injection/generate_field_types.py
+          python3 "$RUNNER_TEMP/generate_field_types.py" . > codeql_frappe_field_types.py
 
       - uses: github/codeql-action/init@v4
         with:
