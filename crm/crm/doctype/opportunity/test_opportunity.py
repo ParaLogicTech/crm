@@ -21,7 +21,7 @@ from crm.crm.doctype.opportunity.opportunity import (
 	submit_communication_with_action,
 	trigger_recall_lost_opportunities,
 )
-from crm.tests.utils import CRMTestCase
+from crm.tests.utils import CRMTestCase, get_user_without_roles
 
 
 class TestOpportunity(CRMTestCase):
@@ -357,6 +357,10 @@ class TestOpportunity(CRMTestCase):
 
 	def test_create_opportunity_from_communication(self):
 		communication = make_communication(sender="enquiry@example.com", sender_full_name="Enquiry Sender")
+
+		frappe.set_user(get_user_without_roles())
+		self.assertRaises(frappe.PermissionError, create_opportunity_from_communication, communication.name)
+		frappe.set_user("Administrator")
 
 		opportunity = frappe.get_doc("Opportunity", create_opportunity_from_communication(communication.name))
 		self.assertEqual(opportunity.opportunity_from, "Lead")

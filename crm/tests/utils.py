@@ -19,3 +19,16 @@ class CRMTestCase(FrappeTestCase):
 		previous_country = frappe.db.get_default("country")
 		frappe.db.set_default("country", country)
 		self.addCleanup(frappe.db.set_default, "country", previous_country)
+
+
+def get_user_without_roles():
+	email = "test_no_roles@example.com"
+	if not frappe.db.exists("User", email):
+		frappe.get_doc({
+			"doctype": "User",
+			"email": email,
+			"first_name": "Test No Roles",
+			"send_welcome_email": 0,
+		}).insert(ignore_permissions=True)
+
+	return email

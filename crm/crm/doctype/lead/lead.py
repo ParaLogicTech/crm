@@ -194,6 +194,8 @@ def make_lead_from_communication(communication: str, ignore_communication_links:
 	""" raise a issue from email """
 
 	doc = frappe.get_doc("Communication", communication)
+	doc.check_permission("read")
+
 	lead_name = None
 	if doc.sender:
 		lead_name = frappe.db.get_value("Lead", {"email_id": doc.sender})
@@ -207,7 +209,6 @@ def make_lead_from_communication(communication: str, ignore_communication_links:
 			"mobile_no": doc.phone_no,
 		})
 		lead.flags.ignore_mandatory = True
-		lead.flags.ignore_permissions = True
 		lead.insert()
 
 		lead_name = lead.name
