@@ -10,10 +10,17 @@ from crm.crm.doctype.lead.lead import (
 	make_lead_from_communication,
 	make_opportunity,
 )
+from crm.queries import lead_query
 from crm.tests.utils import CRMTestCase, get_user_without_roles
 
 
 class TestLead(CRMTestCase):
+	def test_lead_query_permission(self):
+		# Checked on Lead, whatever doctype the caller sends
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(get_user_without_roles())
+		self.assertRaises(frappe.PermissionError, lead_query, "ToDo", "", "name", 0, 20, {})
+
 	def test_lead_name_is_required(self):
 		lead = frappe.get_doc({"doctype": "Lead", "email_id": "no.name@example.com"})
 		self.assertRaises(frappe.ValidationError, lead.insert)

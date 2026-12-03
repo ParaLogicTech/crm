@@ -18,6 +18,7 @@ from frappe.utils import (
 
 from crm.crm.doctype.appointment.appointment import (
 	Appointment,
+	appointment_service_advisor_query,
 	auto_mark_missed,
 	count_appointments_in_slot,
 	get_appointment_timeslots,
@@ -37,10 +38,16 @@ from crm.crm.doctype.opportunity.opportunity import make_appointment as make_app
 from crm.crm.doctype.opportunity.opportunity import submit_communication_with_action
 from crm.crm.doctype.opportunity.test_opportunity import make_opportunity
 from crm.crm.doctype.sales_person.test_sales_person import make_sales_person
-from crm.tests.utils import CRMTestCase
+from crm.tests.utils import CRMTestCase, get_user_without_roles
 
 
 class TestAppointment(CRMTestCase):
+	def test_service_advisor_query_permission(self):
+		# Checked on Sales Person, whatever doctype the caller sends
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(get_user_without_roles())
+		self.assertRaises(frappe.PermissionError, appointment_service_advisor_query, "ToDo", "", "name", 0, 20, {})
+
 	def test_party_details_from_lead(self):
 		lead = make_lead(
 			lead_name="Hamza Iqbal",

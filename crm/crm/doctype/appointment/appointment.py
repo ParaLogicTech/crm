@@ -1266,6 +1266,7 @@ def appointment_service_advisor_query(doctype: str, txt: str, searchfield: str, 
 
 	from crm.queries import get_fields
 
+	doctype = "Sales Person"
 	conditions = []
 	fields = get_fields("Sales Person")
 	fields_str = ", ".join([f"`tabSales Person`.{f}" for f in fields if f != "name"])
