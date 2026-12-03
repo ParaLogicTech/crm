@@ -10,7 +10,7 @@ from crm.crm.doctype.lead.lead import (
 	make_lead_from_communication,
 	make_opportunity,
 )
-from crm.tests.utils import CRMTestCase
+from crm.tests.utils import CRMTestCase, get_user_without_roles
 
 
 class TestLead(CRMTestCase):
@@ -161,6 +161,10 @@ class TestLead(CRMTestCase):
 		communication = make_communication(
 			sender="new.sender@example.com", sender_full_name="New Sender", phone_no="03009998877",
 		)
+
+		frappe.set_user(get_user_without_roles())
+		self.assertRaises(frappe.PermissionError, make_lead_from_communication, communication.name)
+		frappe.set_user("Administrator")
 
 		lead_name = make_lead_from_communication(communication.name)
 		lead = frappe.get_doc("Lead", lead_name)

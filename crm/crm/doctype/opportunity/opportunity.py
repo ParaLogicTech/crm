@@ -490,7 +490,6 @@ def submit_communication_with_action(
 	return out
 
 
-@frappe.whitelist()
 def submit_communication(opportunity: str | Document, contact_date: str | date, remarks: str, update_follow_up: bool = True):
 	from frappe.model.document import Document
 
@@ -560,6 +559,7 @@ def get_events(start: str, end: str, filters: str | list | None = None):
 def create_opportunity_from_communication(communication: str, ignore_communication_links: bool = False):
 	from crm.crm.doctype.lead.lead import make_lead_from_communication
 	doc = frappe.get_doc("Communication", communication)
+	doc.check_permission("read")
 
 	lead = doc.reference_name if doc.reference_doctype == "Lead" else None
 	if not lead:
@@ -571,7 +571,7 @@ def create_opportunity_from_communication(communication: str, ignore_communicati
 		"doctype": "Opportunity",
 		"opportunity_from": opportunity_from,
 		"party_name": lead,
-	}).insert(ignore_permissions=True)
+	}).insert()
 
 	link_communication_to_document(doc, "Opportunity", opportunity.name, ignore_communication_links)
 
