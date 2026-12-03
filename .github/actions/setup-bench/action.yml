@@ -11,6 +11,9 @@ inputs:
   github_token:
     description: "Token to read this PR's description and the frappe PR it depends on"
     required: true
+  app_path:
+    description: "crm checkout to install (default: this workflow's checkout)"
+    default: ""
 
 runs:
   using: composite
@@ -114,7 +117,7 @@ runs:
       shell: bash
       working-directory: /home/runner/frappe-bench
       run: |
-        bench get-app crm "${GITHUB_WORKSPACE}"
+        bench get-app crm "${APP_PATH:-${GITHUB_WORKSPACE}}"
         bench setup requirements --dev
 
         sed -i 's/^watch:/# watch:/g' Procfile
@@ -131,3 +134,4 @@ runs:
         bench --site test_site install-app crm
       env:
         CI: "Yes"
+        APP_PATH: ${{ inputs.app_path }}
