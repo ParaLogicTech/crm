@@ -195,7 +195,7 @@ class Opportunity(StatusUpdater):
 				"lost_date": getdate(lost_date),
 			})
 			self.lost_reasons = []
-			for reason in lost_reasons_list:
+			for reason in lost_reasons_list or []:
 				self.append("lost_reasons", reason)
 		else:
 			self.set_status(update=True, status="Open")
