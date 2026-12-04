@@ -7,6 +7,9 @@ app_description = "ParaLogic CRM"
 app_email = "info@paralogic.io"
 app_license = "GNU General Public License (v3)"
 
+# Whitelisted methods are for desk users; mark any a website user needs with @frappe.whitelist(allow_website=True)
+desk_only_whitelist = True
+
 app_include_js = "crm.bundle.js"
 app_include_css = "crm.bundle.css"
 

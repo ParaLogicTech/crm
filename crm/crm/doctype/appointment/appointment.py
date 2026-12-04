@@ -35,7 +35,13 @@ from frappe.utils import (
 from frappe.utils.status_updater import StatusUpdater
 
 from crm.crm.doctype.sales_person.sales_person import get_advisor_sales_person_from_user
-from crm.crm.utils import _get_contact_details, get_primary_address, get_primary_contact, render_address
+from crm.crm.utils import (
+	_get_contact_details,
+	check_customer_details_permission,
+	get_primary_address,
+	get_primary_contact,
+	render_address,
+)
 
 
 class Appointment(StatusUpdater):
@@ -183,7 +189,7 @@ class Appointment(StatusUpdater):
 			self.scheduled_day_of_week = None
 
 	def set_customer_details(self):
-		customer_details = get_customer_details(self.as_dict())
+		customer_details = get_customer_details(self.as_dict(), ignore_permissions=True)
 		for k, v in customer_details.items():
 			if self.meta.has_field(k) and (not self.get(k) or k in self.force_party_fields):
 				self.set(k, v)
@@ -878,7 +884,7 @@ def auto_mark_missed():
 
 
 @frappe.whitelist()
-def get_customer_details(args: str | dict):
+def get_customer_details(args: str | dict, ignore_permissions: bool = False):
 	from frappe.model.base_document import get_controller
 
 	if isinstance(args, str):
@@ -894,6 +900,9 @@ def get_customer_details(args: str | dict):
 		appointment_controler.validate_appointment_for(args.appointment_for)
 
 		party = frappe.get_cached_doc(args.appointment_for, args.party_name)
+
+	if not ignore_permissions:
+		check_customer_details_permission(args, party)
 
 	# Customer Name
 	if party.doctype == "Lead":
@@ -1241,6 +1250,7 @@ def link_with_opportunity(appointment: str, opportunity: str):
 		frappe.throw(_("Appointment is already linked with an Opportunity"))
 
 	appointment_doc.check_permission("write")
+	frappe.has_permission("Opportunity", "read", opportunity, throw=True)
 	if not can_link_opportunity():
 		frappe.throw(_("You are not allowed to link an Appointment with an Opportunity"))
 

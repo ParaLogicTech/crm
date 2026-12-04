@@ -10,7 +10,7 @@ from frappe.model.mapper import get_mapped_doc
 from frappe.utils import combine_datetime, comma_or, cstr, get_datetime, get_time, getdate
 
 from crm.crm.doctype.sales_person.sales_person import get_sales_person_from_user
-from crm.crm.utils import _get_contact_details, get_primary_contact
+from crm.crm.utils import _get_contact_details, check_customer_details_permission, get_primary_contact
 
 
 class CustomerFeedback(Document):
@@ -48,7 +48,9 @@ class CustomerFeedback(Document):
 		if not self.get("reference_doctype") or not self.get("reference_name"):
 			return
 
-		self.determine_party_from_reference_document(frappe.get_doc(self.reference_doctype, self.reference_name))
+		reference_doc = frappe.get_doc(self.reference_doctype, self.reference_name)
+		reference_doc.check_permission("read")
+		self.determine_party_from_reference_document(reference_doc)
 
 	def determine_party_from_reference_document(self, source, throw=False):
 		party_name_df = source.meta.get_field("party_name")
@@ -173,7 +175,7 @@ class CustomerFeedback(Document):
 					))
 
 	def set_customer_details(self):
-		customer_details = get_customer_details(self.as_dict())
+		customer_details = get_customer_details(self.as_dict(), ignore_permissions=True)
 		for k, v in customer_details.items():
 			if self.meta.has_field(k) and (not self.get(k) or k in self.force_party_fields):
 				self.set(k, v)
@@ -195,7 +197,7 @@ class CustomerFeedback(Document):
 
 
 @frappe.whitelist()
-def get_customer_details(args: str | dict):
+def get_customer_details(args: str | dict, ignore_permissions: bool = False):
 	from frappe.model.base_document import get_controller
 
 	if isinstance(args, str):
@@ -211,6 +213,8 @@ def get_customer_details(args: str | dict):
 	feedback_controller.validate_feedback_from(args.feedback_from)
 
 	party = frappe.get_cached_doc(args.feedback_from, args.party_name)
+	if not ignore_permissions:
+		check_customer_details_permission(args, party)
 
 	if party.doctype == "Lead":
 		out.customer_name = party.company_name or party.lead_name

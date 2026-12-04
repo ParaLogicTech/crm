@@ -1,0 +1,29 @@
+import frappe
+
+from crm.crm.doctype.appointment.appointment import (
+	get_appointment_timeslots,
+	get_appointment_timeslots_for_daterange,
+	get_customer_details,
+)
+from crm.crm.doctype.opportunity.opportunity import make_opportunity_from_lead_form
+from crm.crm.utils import get_contact_details
+from crm.tests.utils import CRMTestCase, get_user_without_roles
+
+
+class TestPermissions(CRMTestCase):
+	def test_methods_are_for_desk_users(self):
+		# hooks.py sets desk_only_whitelist: website users can't call crm's whitelisted methods
+		self.addCleanup(frappe.set_user, "Administrator")
+		website_user = get_user_without_roles()
+		self.assertEqual(frappe.db.get_value("User", website_user, "user_type"), "Website User")
+		frappe.is_whitelisted(get_contact_details)
+
+		frappe.set_user(website_user)
+		self.assertRaises(frappe.PermissionError, frappe.is_whitelisted, get_contact_details)
+		self.assertRaises(frappe.PermissionError, frappe.is_whitelisted, get_customer_details)
+		# allow_website: website apps book appointments, and these check permissions themselves
+		frappe.is_whitelisted(get_appointment_timeslots)
+		frappe.is_whitelisted(get_appointment_timeslots_for_daterange)
+
+		frappe.set_user("Guest")
+		frappe.is_whitelisted(make_opportunity_from_lead_form)
