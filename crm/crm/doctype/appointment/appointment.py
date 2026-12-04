@@ -657,7 +657,7 @@ class Appointment(StatusUpdater):
 		self.update_opportunity_status()
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website=True)
 def get_appointment_timeslots(
 	scheduled_date: str | datetime.date | None,
 	appointment_type: str | None,
@@ -716,7 +716,7 @@ def get_appointment_timeslots(
 	return out
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_website=True)
 def get_appointment_timeslots_for_daterange(appointment_type: str, from_date: str | datetime.date, to_date: str | datetime.date):
 	appointment_type_doc = frappe.get_cached_doc("Appointment Type", appointment_type)
 	appointment_type_doc.check_permission("read")
@@ -1266,6 +1266,7 @@ def appointment_service_advisor_query(doctype: str, txt: str, searchfield: str, 
 
 	from crm.queries import get_fields
 
+	doctype = "Sales Person"
 	conditions = []
 	fields = get_fields("Sales Person")
 	fields_str = ", ".join([f"`tabSales Person`.{f}" for f in fields if f != "name"])
