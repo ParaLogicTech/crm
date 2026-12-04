@@ -22,6 +22,33 @@ frappe fork → **crm** → ParaLogic's ERPNext fork → product and client apps
 called by website apps. Keep their arguments and behaviour backward compatible. Guests can send any value, so a new
 field they may set goes through the `allowed_lead_form_opportunity_fields` hook, never straight from the request.
 
+## Permission checks in whitelisted methods
+
+crm's `hooks.py` sets `desk_only_whitelist`, so website (portal) users can't call its whitelisted methods. A method a
+website user needs is marked `@frappe.whitelist(allow_website=True)` (or `allow_guest=True`), and then checks like any
+other. Python calls aren't affected: other apps can still call crm's functions.
+
+Any desk user can still call any whitelisted method, and frappe checks only read on the document before a doc method
+runs. So each method checks what it returns or changes:
+
+- **Returns a document's data:** read on that document, and on any other document named in the request whose data
+  it returns (e.g. a contact or address passed in `args`). A mapper (`get_mapped_doc`) checks read on the source
+  itself.
+- **Changes a document:** write (or submit/cancel) on it, unless all it does is `save()`/`insert()`/`submit()`, which
+  check by themselves. A doc method that writes calls `self.check_permission("write")`.
+- **Dropdown queries** (`doctype, txt, searchfield, start, page_len, filters`): set `doctype` to the table the query
+  reads before calling `get_match_cond`/`get_filters_cond`, because the caller chooses that argument. Raw SQL adds
+  `get_match_cond(<doctype>)`.
+- **Does something a GET request keeps** (commits, queues a job, sends a message or calls an outside service):
+  `methods=["POST"]`. frappe rolls back GET requests and checks the CSRF token only on POST.
+- **Settings with nothing sensitive** need no check. Say so in the pull request.
+
+A method that checks takes `ignore_permissions: bool = False`. frappe strips that argument from requests, so only
+Python can set it, and Python callers that run as another user (a document's own save, guest forms, the scheduler)
+pass `ignore_permissions=True`. Don't read other flags from `frappe.local.form_dict` or the arguments: the client
+controls them. Throw with `frappe.throw(_("…"), exc=frappe.PermissionError)` for custom rules and
+`frappe.has_permission(…, throw=True)` for doctypes. Methods that only Python calls aren't whitelisted.
+
 ## Rules for changes
 
 - **Branch** from `version-15` and target `version-15` in pull requests.
