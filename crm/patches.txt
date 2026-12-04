@@ -9,3 +9,5 @@ crm.patches.refactor_customer_feedback_party
 crm.patches.copy_appointment_disable_automated_notifications
 crm.patches.update_feedback_contact_and_sales_person
 crm.patches.update_opportunity_lost_date
+execute:frappe.delete_doc_if_exists("Report", "Campaign Efficiency")
+execute:frappe.delete_doc_if_exists("Report", "Lead Owner Efficiency")

@@ -24,8 +24,8 @@ ParaLogic's ERPNext fork, which builds on it.
 - **CRM**: Lead (with follow-ups), Opportunity, the Territory and Sales Person trees, Campaigns and Email Campaigns,
   Appointments (time slots, reminders, missed-appointment marking), Contracts and Customer Feedback.
 - **Communication**: Call Log with an incoming-call popup, Communication Medium and SMS Center.
-- **Reports**: Lead Conversion Time, Lead Owner Efficiency, Campaign Efficiency, Lost Opportunity, Appointment
-  Sheet, and more.
+- **Reports**: Appointment Sheet, Lost Opportunity, Lead Conversion Time, Prospects Engaged But Not Converted and
+  Minutes to First Response for Opportunity.
 - **Setup**: the setup wizard creates default Lead Sources, Opportunity Types, Market Segments, Sales Stages,
   Industry Types, and the root Territory and Sales Person.
 

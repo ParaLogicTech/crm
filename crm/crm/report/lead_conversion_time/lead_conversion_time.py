@@ -69,8 +69,8 @@ def get_columns():
 def get_communication_details(filters):
 	communication_count = None
 	communication_list = []
-	opportunities = frappe.db.get_values("Opportunity", {"opportunity_from": "Lead"},
-		["name", "customer_name", "contact_email"], as_dict=1)
+	opportunities = frappe.get_list("Opportunity", filters={"opportunity_from": "Lead"},
+		fields=["name", "customer_name", "contact_email"])
 
 	for d in opportunities:
 		invoice = frappe.db.sql("""
