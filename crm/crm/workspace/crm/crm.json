@@ -284,7 +284,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Reports",
-   "link_count": 7,
+   "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -328,28 +328,6 @@
    "label": "Addresses And Contacts",
    "link_count": 0,
    "link_to": "Addresses And Contacts",
-   "link_type": "Report",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "Lead",
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "Campaign Efficiency",
-   "link_count": 0,
-   "link_to": "Campaign Efficiency",
-   "link_type": "Report",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "Lead",
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "Lead Owner Efficiency",
-   "link_count": 0,
-   "link_to": "Lead Owner Efficiency",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -413,7 +391,7 @@
    "type": "Link"
   }
  ],
- "modified": "2025-02-06 11:05:02.451972",
+ "modified": "2026-12-04 19:14:20.683561",
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "CRM",

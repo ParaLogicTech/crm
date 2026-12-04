@@ -3,6 +3,7 @@
 
 import frappe
 from frappe import _
+from frappe.desk.reportview import get_match_cond
 
 
 def execute(filters=None):
@@ -23,7 +24,7 @@ def execute(filters=None):
 		avg(mins_to_first_response) as mins
 		from tabOpportunity
 			where date(creation) between %s and %s
-			and mins_to_first_response > 0
-		group by creation_date order by creation_date desc""", (filters.from_date, filters.to_date))
+			and mins_to_first_response > 0 {0}
+		group by creation_date order by creation_date desc""".format(get_match_cond("Opportunity")), (filters.from_date, filters.to_date))
 
 	return columns, data

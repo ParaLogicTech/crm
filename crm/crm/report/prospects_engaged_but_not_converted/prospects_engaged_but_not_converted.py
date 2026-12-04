@@ -3,6 +3,7 @@
 
 import frappe
 from frappe import _
+from frappe.desk.reportview import get_match_cond
 from frappe.utils import add_days, now
 
 
@@ -37,20 +38,16 @@ def get_columns():
 def get_data(filters):
 	lead_details = []
 	lead_filters = get_lead_filters(filters)
+	reference_documents = get_reference_documents_query()
 
-	for lead in frappe.get_all("Lead", fields=["name", "lead_name", "company_name"], filters=lead_filters):
-		data = frappe.db.sql("""
+	for lead in frappe.get_list("Lead", fields=["name", "lead_name", "company_name"], filters=lead_filters):
+		data = frappe.db.sql(f"""
 			select
 				`tabCommunication`.reference_doctype, `tabCommunication`.reference_name,
 				`tabCommunication`.content, `tabCommunication`.communication_date
 			from
 				(
-					(select name, party_name as lead from `tabOpportunity` where opportunity_from='Lead' and party_name = %(lead)s)
-				union
-					(select name, party_name as lead from `tabQuotation` where quotation_to = 'Lead' and party_name = %(lead)s)
-				union
-					(select name, lead from `tabIssue` where lead = %(lead)s and status!='Closed')
-				union
+					{reference_documents}
 					(select %(lead)s, %(lead)s)
 				)
 				as ref_document, `tabCommunication`
@@ -66,6 +63,21 @@ def get_data(filters):
 			lead_details.append(lead_data)
 
 	return lead_details
+
+
+def get_reference_documents_query():
+	# Messages are shown only from the documents of the lead that the user can read. Quotation and Issue need ERPNext.
+	queries = {
+		"Opportunity": "select name, party_name as lead from `tabOpportunity` where opportunity_from='Lead' and party_name = %(lead)s",
+		"Quotation": "select name, party_name as lead from `tabQuotation` where quotation_to = 'Lead' and party_name = %(lead)s",
+		"Issue": "select name, lead from `tabIssue` where lead = %(lead)s and status!='Closed'",
+	}
+
+	return "".join(
+		f"({query}{get_match_cond(doctype)}) union "
+		for doctype, query in queries.items()
+		if frappe.db.table_exists(doctype) and frappe.has_permission(doctype, "read")
+	)
 
 
 def get_lead_filters(filters):

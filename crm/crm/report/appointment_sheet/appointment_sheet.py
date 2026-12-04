@@ -3,6 +3,7 @@
 
 import frappe
 from frappe import _
+from frappe.desk.reportview import get_match_cond
 from frappe.utils import format_datetime, format_time, getdate, now_datetime, nowdate
 
 from crm.crm.doctype.appointment.appointment import (
@@ -25,7 +26,6 @@ class AppointmentSheetReport:
 
 	def run(self):
 		self.get_data()
-		self.get_project_data()
 		self.get_reminder_data()
 		self.process_data()
 		columns = self.get_columns()
@@ -49,32 +49,16 @@ class AppointmentSheetReport:
 		""", self.filters, as_dict=1)
 
 	def get_select_fields(self):
-		return [
+		select_fields = [
 			"a.name as appointment", "a.appointment_type", "a.appointment_source", "a.service_advisor",
 			"a.voice_of_customer", "a.remarks",
 			"a.scheduled_dt", "a.scheduled_date", "a.scheduled_time", "a.appointment_duration", "a.end_dt",
 			"a.appointment_for", "a.party_name", "a.customer_name",
 			"a.contact_display", "a.contact_mobile", "a.contact_phone", "a.contact_email",
-			"a.applies_to_variant_of", "a.applies_to_variant_of_name", "a.applies_to_item", "a.applies_to_item_name",
 			"max(n.last_sent_dt) as last_sent_dt", "a.confirmation_dt", "a.status", "a.owner",
 		]
 
-	def get_project_data(self):
-		appointment_list = [d.appointment for d in self.data]
-
-		if appointment_list:
-			project_data = frappe.db.sql("""
-				SELECT name as project, appointment, project_type
-				FROM tabProject
-				WHERE appointment in %s
-			""", [appointment_list], as_dict=1)
-
-			project_map = {d.appointment: d for d in project_data}
-
-			for d in self.data:
-				project_details = project_map.get(d.appointment, {})
-				d.project = project_details.get("project")
-				d.project_type = project_details.get("project_type")
+		return select_fields
 
 	def get_reminder_data(self):
 		if automated_reminder_enabled():
@@ -100,13 +84,6 @@ class AppointmentSheetReport:
 		for d in self.data:
 			d.contact_number = d.contact_mobile or d.contact_phone
 
-			# Model Name if not a variant
-			if not d.applies_to_variant_of_name:
-				d.applies_to_variant_of_name = d.applies_to_item_name
-
-			if d.get("project_type"):
-				self.filters.has_project_type = True
-
 			# Date/Time Formatting
 			self.set_formatted_datetime(d)
 
@@ -118,6 +95,12 @@ class AppointmentSheetReport:
 
 	def get_conditions(self):
 		conditions = []
+
+		# frappe's report filter checks User Permissions only on the link columns shown, so restrictions on other
+		# fields (e.g. Branch) and permission query conditions are applied here
+		match_cond = get_match_cond("Appointment")
+		if match_cond:
+			conditions.append(f"a.name in (select `tabAppointment`.name from `tabAppointment` where 1=1 {match_cond})")
 
 		if self.filters.get("company"):
 			conditions.append("a.company = %(company)s")
@@ -151,8 +134,6 @@ class AppointmentSheetReport:
 			{"label": _("Party"), "fieldname": "party_name", "fieldtype": "Dynamic Link", "options": "appointment_for", "width": 80},
 			{"label": _("Customer Name"), "fieldname": "customer_name", "fieldtype": "Data", "width": 150},
 			{"label": _("Contact #"), "fieldname": "contact_number", "fieldtype": "Data", "width": 100},
-			{"label": _("Item"), "fieldname": "applies_to_variant_of_name", "fieldtype": "Data", "width": 120},
-			{"label": _("Item Code"), "fieldname": "applies_to_item", "fieldtype": "Link", "options": "Item", "width": 120},
 		]
 
 		columns += [
@@ -160,16 +141,11 @@ class AppointmentSheetReport:
 			{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 80},
 			{"label": _("Service Advisor"), "fieldname": "service_advisor", "fieldtype": "Link", "options": "Sales Person", "width": 110},
 			{"label": _("Remarks"), "fieldname": "remarks", "fieldtype": "Data", "width": 200, "editable": 1},
-			{"label": _("Project"), "fieldname": "project", "fieldtype": "Link", "width": 100, "options": "Project"},
-			{"label": _("Project Type"), "fieldname": "project_type", "fieldtype": "Link", "width": 100, "options": "Project Type"},
 			{"label": _("Source"), "fieldname": "appointment_source", "fieldtype": "Data", "width": 100},
 			{"label": _("Reminder"), "fieldname": "reminder", "fieldtype": "Data", "width": 200},
 			{"label": _("Confirmation Time"), "fieldname": "confirmation_dt_fmt", "fieldtype": "Data", "width": 140},
 			{"label": _("Created By"), "fieldname": "owner", "fieldtype": "Link", "options": "User", "width": 150},
 		]
-
-		if not self.filters.has_project_type:
-			columns = [c for c in columns if c.get("fieldname") != "project_type"]
 
 		return columns
 

@@ -1,4 +1,5 @@
 import frappe
+from frappe.permissions import add_user_permission
 from frappe.share import add_docshare
 from frappe.tests.utils import FrappeTestCase
 
@@ -14,6 +15,23 @@ class CRMTestCase(FrappeTestCase):
 	def rollback_test_changes(self):
 		frappe.db.rollback(save_point="crm_test")
 		frappe.db.value_cache = {}
+
+	def make_restricted_user(self, roles, allow, for_value):
+		"""A user with these roles whose User Permission allows only `for_value` of `allow`"""
+		email = "test_restricted@example.com"
+		if not frappe.db.exists("User", email):
+			frappe.get_doc({
+				"doctype": "User",
+				"email": email,
+				"first_name": "Test Restricted",
+				"send_welcome_email": 0,
+			}).insert(ignore_permissions=True)
+
+		frappe.get_doc("User", email).add_roles(*roles)
+		add_user_permission(allow, for_value, email)
+		# The rollback doesn't clear the cached roles and User Permissions
+		self.addCleanup(frappe.clear_cache, user=email)
+		return email
 
 	def set_default_country(self, country):
 		"""Sets the site's country (used for regional validations and phone number formats) for this test"""
