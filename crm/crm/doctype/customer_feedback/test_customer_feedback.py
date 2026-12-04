@@ -7,7 +7,7 @@ from frappe.utils import getdate
 from crm.crm.doctype.appointment.test_appointment import make_appointment
 from crm.crm.doctype.customer_feedback.customer_feedback import (
 	CustomerFeedback,
-	get_customer_details,
+	get_customer_details_for_form,
 	submit_customer_feedback,
 )
 from crm.crm.doctype.lead.test_lead import make_lead
@@ -190,7 +190,7 @@ class TestSubmitCustomerFeedback(CRMTestCase):
 		self.addCleanup(frappe.set_user, "Administrator")
 		frappe.set_user(get_user_without_roles())
 		self.assertRaises(
-			frappe.PermissionError, get_customer_details, {"feedback_from": "Lead", "party_name": lead.name},
+			frappe.PermissionError, get_customer_details_for_form, "Lead", lead.name,
 		)
 
 	def test_determine_party_permission(self):

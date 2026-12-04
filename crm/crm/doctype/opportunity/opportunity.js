@@ -149,13 +149,10 @@ crm.Opportunity = class Opportunity extends frappe.ui.form.Controller {
 
 		if (me.frm.doc.opportunity_from && me.frm.doc.party_name) {
 			return frappe.call({
-				method: "crm.crm.doctype.opportunity.opportunity.get_customer_details",
+				method: "crm.crm.doctype.opportunity.opportunity.get_customer_details_for_form",
 				args: {
-					args: {
-						doctype: me.frm.doc.doctype,
-						opportunity_from: me.frm.doc.opportunity_from,
-						party_name: me.frm.doc.party_name,
-					},
+					opportunity_from: me.frm.doc.opportunity_from,
+					party_name: me.frm.doc.party_name,
 				},
 				callback: function(r) {
 					if (r.message && !r.exc) {

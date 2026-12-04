@@ -25,7 +25,7 @@ from crm.crm.doctype.appointment.appointment import (
 	get_appointment_timeslots_for_daterange,
 	get_appointments_for_missed_notification,
 	get_appointments_for_reminder_notification,
-	get_customer_details,
+	get_customer_details_for_form,
 	get_events,
 	get_rescheduled_appointment,
 	link_with_opportunity,
@@ -529,7 +529,7 @@ class TestAppointmentOpportunity(CRMTestCase):
 		self.addCleanup(frappe.set_user, "Administrator")
 		frappe.set_user(get_user_without_roles())
 		self.assertRaises(
-			frappe.PermissionError, get_customer_details, {"appointment_for": "Lead", "party_name": lead.name},
+			frappe.PermissionError, get_customer_details_for_form, "Lead", lead.name,
 		)
 
 	def test_create_appointment_communication_action(self):

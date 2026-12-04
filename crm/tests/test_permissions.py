@@ -3,7 +3,7 @@ import frappe
 from crm.crm.doctype.appointment.appointment import (
 	get_appointment_timeslots,
 	get_appointment_timeslots_for_daterange,
-	get_customer_details,
+	get_customer_details_for_form,
 )
 from crm.crm.doctype.opportunity.opportunity import make_opportunity_from_lead_form
 from crm.crm.utils import get_contact_details
@@ -20,7 +20,7 @@ class TestPermissions(CRMTestCase):
 
 		frappe.set_user(website_user)
 		self.assertRaises(frappe.PermissionError, frappe.is_whitelisted, get_contact_details)
-		self.assertRaises(frappe.PermissionError, frappe.is_whitelisted, get_customer_details)
+		self.assertRaises(frappe.PermissionError, frappe.is_whitelisted, get_customer_details_for_form)
 		# allow_website: website apps book appointments, and these check permissions themselves
 		frappe.is_whitelisted(get_appointment_timeslots)
 		frappe.is_whitelisted(get_appointment_timeslots_for_daterange)

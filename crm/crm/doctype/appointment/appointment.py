@@ -35,13 +35,7 @@ from frappe.utils import (
 from frappe.utils.status_updater import StatusUpdater
 
 from crm.crm.doctype.sales_person.sales_person import get_advisor_sales_person_from_user
-from crm.crm.utils import (
-	_get_contact_details,
-	check_customer_details_permission,
-	get_primary_address,
-	get_primary_contact,
-	render_address,
-)
+from crm.crm.utils import _get_contact_details, get_primary_address, get_primary_contact, render_address
 
 
 class Appointment(StatusUpdater):
@@ -189,7 +183,7 @@ class Appointment(StatusUpdater):
 			self.scheduled_day_of_week = None
 
 	def set_customer_details(self):
-		customer_details = get_customer_details(self.as_dict(), ignore_permissions=True)
+		customer_details = get_customer_details(self.as_dict())
 		for k, v in customer_details.items():
 			if self.meta.has_field(k) and (not self.get(k) or k in self.force_party_fields):
 				self.set(k, v)
@@ -884,7 +878,13 @@ def auto_mark_missed():
 
 
 @frappe.whitelist()
-def get_customer_details(args: str | dict, ignore_permissions: bool = False):
+def get_customer_details_for_form(appointment_for: str, party_name: str):
+	frappe.has_permission(appointment_for, "read", party_name, throw=True)
+
+	return get_customer_details({"appointment_for": appointment_for, "party_name": party_name})
+
+
+def get_customer_details(args: str | dict):
 	from frappe.model.base_document import get_controller
 
 	if isinstance(args, str):
@@ -900,9 +900,6 @@ def get_customer_details(args: str | dict, ignore_permissions: bool = False):
 		appointment_controler.validate_appointment_for(args.appointment_for)
 
 		party = frappe.get_cached_doc(args.appointment_for, args.party_name)
-
-	if not ignore_permissions:
-		check_customer_details_permission(args, party)
 
 	# Customer Name
 	if party.doctype == "Lead":

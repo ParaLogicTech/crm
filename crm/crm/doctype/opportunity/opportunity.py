@@ -15,13 +15,7 @@ from frappe.utils.data import cast
 from frappe.utils.status_updater import StatusUpdater
 
 from crm.crm.doctype.sales_person.sales_person import get_sales_person_from_user
-from crm.crm.utils import (
-	_get_contact_details,
-	check_customer_details_permission,
-	get_primary_address,
-	get_primary_contact,
-	render_address,
-)
+from crm.crm.utils import _get_contact_details, get_primary_address, get_primary_contact, render_address
 
 subject_field = "title"
 sender_field = "contact_email"
@@ -107,7 +101,7 @@ class Opportunity(StatusUpdater):
 		self.set_sales_person_details()
 
 	def set_customer_details(self):
-		customer_details = get_customer_details(self.as_dict(), ignore_permissions=True)
+		customer_details = get_customer_details(self.as_dict())
 		for k, v in customer_details.items():
 			if self.meta.has_field(k) and (not self.get(k) or k in self.force_party_fields):
 				self.set(k, v)
@@ -261,7 +255,13 @@ class Opportunity(StatusUpdater):
 
 
 @frappe.whitelist()
-def get_customer_details(args: str | dict, ignore_permissions: bool = False):
+def get_customer_details_for_form(opportunity_from: str, party_name: str):
+	frappe.has_permission(opportunity_from, "read", party_name, throw=True)
+
+	return get_customer_details({"opportunity_from": opportunity_from, "party_name": party_name})
+
+
+def get_customer_details(args: str | dict):
 	from frappe.model.base_document import get_controller
 
 	if isinstance(args, str):
@@ -277,8 +277,6 @@ def get_customer_details(args: str | dict, ignore_permissions: bool = False):
 	opportunity_controller.validate_opportunity_from(args.opportunity_from)
 
 	party = frappe.get_cached_doc(args.opportunity_from, args.party_name)
-	if not ignore_permissions:
-		check_customer_details_permission(args, party)
 
 	# Customer Name
 	if party.doctype == "Lead":

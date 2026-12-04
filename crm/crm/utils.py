@@ -145,20 +145,6 @@ def get_last_interaction(contact: str | None = None, lead: str | None = None):
 	}
 
 
-def check_customer_details_permission(args, party):
-	# get_customer_details also renders the contacts and address named in the request
-	if party:
-		party.check_permission("read")
-
-	for fieldname, doctype in (
-		("customer_address", "Address"),
-		("contact_person", "Contact"),
-		("secondary_contact_person", "Contact"),
-	):
-		if args.get(fieldname):
-			frappe.has_permission(doctype, "read", args.get(fieldname), throw=True)
-
-
 def get_last_issue_from_customer(customer_name):
 	issues = frappe.get_all("Issue", {
 		"customer": customer_name,

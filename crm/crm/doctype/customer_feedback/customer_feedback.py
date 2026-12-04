@@ -10,7 +10,7 @@ from frappe.model.mapper import get_mapped_doc
 from frappe.utils import combine_datetime, comma_or, cstr, get_datetime, get_time, getdate
 
 from crm.crm.doctype.sales_person.sales_person import get_sales_person_from_user
-from crm.crm.utils import _get_contact_details, check_customer_details_permission, get_primary_contact
+from crm.crm.utils import _get_contact_details, get_primary_contact
 
 
 class CustomerFeedback(Document):
@@ -175,7 +175,7 @@ class CustomerFeedback(Document):
 					))
 
 	def set_customer_details(self):
-		customer_details = get_customer_details(self.as_dict(), ignore_permissions=True)
+		customer_details = get_customer_details(self.as_dict())
 		for k, v in customer_details.items():
 			if self.meta.has_field(k) and (not self.get(k) or k in self.force_party_fields):
 				self.set(k, v)
@@ -197,7 +197,13 @@ class CustomerFeedback(Document):
 
 
 @frappe.whitelist()
-def get_customer_details(args: str | dict, ignore_permissions: bool = False):
+def get_customer_details_for_form(feedback_from: str, party_name: str, project: str | None = None):
+	frappe.has_permission(feedback_from, "read", party_name, throw=True)
+
+	return get_customer_details({"feedback_from": feedback_from, "party_name": party_name, "project": project})
+
+
+def get_customer_details(args: str | dict):
 	from frappe.model.base_document import get_controller
 
 	if isinstance(args, str):
@@ -213,8 +219,6 @@ def get_customer_details(args: str | dict, ignore_permissions: bool = False):
 	feedback_controller.validate_feedback_from(args.feedback_from)
 
 	party = frappe.get_cached_doc(args.feedback_from, args.party_name)
-	if not ignore_permissions:
-		check_customer_details_permission(args, party)
 
 	if party.doctype == "Lead":
 		out.customer_name = party.company_name or party.lead_name

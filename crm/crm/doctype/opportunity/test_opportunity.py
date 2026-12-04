@@ -13,7 +13,7 @@ from crm.crm.doctype.opportunity.opportunity import (
 	Opportunity,
 	auto_mark_opportunity_as_lost,
 	create_opportunity_from_communication,
-	get_customer_details,
+	get_customer_details_for_form,
 	get_events,
 	make_opportunity_from_lead_form,
 	schedule_follow_up,
@@ -136,21 +136,16 @@ class TestOpportunity(CRMTestCase):
 
 	def test_customer_details_permission(self):
 		lead = make_lead(company_name="Read Check Traders")
-		contact = frappe.get_doc({"doctype": "Contact", "first_name": "_Test Unrelated Contact"}).insert()
 		user = get_user_without_roles()
-		args = {"opportunity_from": "Lead", "party_name": lead.name}
 
 		self.addCleanup(frappe.set_user, "Administrator")
 		frappe.set_user(user)
-		self.assertRaises(frappe.PermissionError, get_customer_details, args)
+		self.assertRaises(frappe.PermissionError, get_customer_details_for_form, "Lead", lead.name)
 
 		frappe.set_user("Administrator")
 		share_doc("Lead", lead.name, user)
 		frappe.set_user(user)
-		self.assertEqual(get_customer_details(args).customer_name, "Read Check Traders")
-
-		# Contacts and addresses named in the request are returned as well
-		self.assertRaises(frappe.PermissionError, get_customer_details, {**args, "contact_person": contact.name})
+		self.assertEqual(get_customer_details_for_form("Lead", lead.name).customer_name, "Read Check Traders")
 
 	def test_mark_as_lost_with_lost_date(self):
 		opportunity = make_opportunity()
