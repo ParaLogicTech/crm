@@ -25,6 +25,7 @@ from crm.crm.doctype.appointment.appointment import (
 	get_appointment_timeslots_for_daterange,
 	get_appointments_for_missed_notification,
 	get_appointments_for_reminder_notification,
+	get_customer_details_for_form,
 	get_events,
 	get_rescheduled_appointment,
 	link_with_opportunity,
@@ -38,7 +39,7 @@ from crm.crm.doctype.opportunity.opportunity import make_appointment as make_app
 from crm.crm.doctype.opportunity.opportunity import submit_communication_with_action
 from crm.crm.doctype.opportunity.test_opportunity import make_opportunity
 from crm.crm.doctype.sales_person.test_sales_person import make_sales_person
-from crm.tests.utils import CRMTestCase, get_user_without_roles
+from crm.tests.utils import CRMTestCase, get_user_without_roles, share_doc
 
 
 class TestAppointment(CRMTestCase):
@@ -523,6 +524,14 @@ class TestAppointmentOpportunity(CRMTestCase):
 		self.assertEqual(frappe.db.get_value("Opportunity", opportunity.name, "status"), "Converted")
 		self.assertEqual(frappe.db.get_value("Lead", opportunity.party_name, "status"), "Converted")
 
+	def test_customer_details_permission(self):
+		lead = make_lead()
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(get_user_without_roles())
+		self.assertRaises(
+			frappe.PermissionError, get_customer_details_for_form, "Lead", lead.name,
+		)
+
 	def test_create_appointment_communication_action(self):
 		opportunity = make_opportunity()
 
@@ -544,6 +553,18 @@ class TestAppointmentOpportunity(CRMTestCase):
 		self.assertRaises(
 			frappe.ValidationError, link_with_opportunity, appointment.name, make_opportunity().name,
 		)
+
+	def test_link_with_opportunity_permission(self):
+		# Write on the Appointment, but no read on the Opportunity
+		opportunity = make_opportunity()
+		appointment = make_appointment(party_name=opportunity.party_name, submit=True)
+		user = get_user_without_roles()
+		share_doc("Appointment", appointment.name, user, write=1)
+
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(user)
+		self.assertTrue(frappe.has_permission("Appointment", "write", appointment.name))
+		self.assertRaises(frappe.PermissionError, link_with_opportunity, appointment.name, opportunity.name)
 
 	def test_link_with_opportunity_after_appointment_date(self):
 		opportunity = make_opportunity(transaction_date=add_days(nowdate(), 5))

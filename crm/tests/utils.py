@@ -1,5 +1,6 @@
 import frappe
 from frappe.permissions import add_user_permission
+from frappe.share import add_docshare
 from frappe.tests.utils import FrappeTestCase
 
 
@@ -50,3 +51,7 @@ def get_user_without_roles():
 		}).insert(ignore_permissions=True)
 
 	return email
+
+
+def share_doc(doctype, name, user, write=0):
+	add_docshare(doctype, name, user, write=write, flags={"ignore_share_permission": True})

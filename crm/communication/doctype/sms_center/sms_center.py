@@ -129,7 +129,7 @@ class SMSCenter(Document):
 
 		return receiver_nos
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def send_sms(self):
 		if not self.message:
 			frappe.throw(_("Please enter message before sending"))

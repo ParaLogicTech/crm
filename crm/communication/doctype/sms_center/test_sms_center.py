@@ -7,6 +7,7 @@ from unittest.mock import patch
 import frappe
 from frappe.utils import now_datetime
 
+from crm.communication.doctype.sms_center.sms_center import SMSCenter
 from crm.crm.doctype.lead.test_lead import make_lead
 from crm.crm.doctype.opportunity.test_opportunity import make_opportunity
 from crm.crm.doctype.sales_person.test_sales_person import make_sales_person
@@ -95,6 +96,10 @@ class TestSMSCenterReceivers(CRMTestCase):
 
 
 class TestSMSCenterSending(CRMTestCase):
+	def test_send_sms_is_post_only(self):
+		# GET skips the CSRF check, so a link could otherwise send the SMS
+		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[SMSCenter.send_sms], ["POST"])
+
 	def test_receiver_nos(self):
 		sms_center = frappe.get_doc("SMS Center")
 		sms_center.receiver_list = "Ali | 03001110008\n\n03001110009\nA | B | 03001110010\n  "

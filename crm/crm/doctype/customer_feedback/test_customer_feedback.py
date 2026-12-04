@@ -5,11 +5,15 @@ import frappe
 from frappe.utils import getdate
 
 from crm.crm.doctype.appointment.test_appointment import make_appointment
-from crm.crm.doctype.customer_feedback.customer_feedback import CustomerFeedback, submit_customer_feedback
+from crm.crm.doctype.customer_feedback.customer_feedback import (
+	CustomerFeedback,
+	get_customer_details_for_form,
+	submit_customer_feedback,
+)
 from crm.crm.doctype.lead.test_lead import make_lead
 from crm.crm.doctype.opportunity.test_opportunity import make_opportunity
 from crm.crm.doctype.sales_person.test_sales_person import make_sales_person
-from crm.tests.utils import CRMTestCase
+from crm.tests.utils import CRMTestCase, get_user_without_roles
 
 # Links to ERPNext DocTypes, which don't exist on a site with only crm
 test_ignore = ["Employee"]
@@ -180,6 +184,24 @@ class TestSubmitCustomerFeedback(CRMTestCase):
 		self.assertRaises(
 			frappe.ValidationError, submit_customer_feedback, "Opportunity", opportunity.name, "Feedback", "",
 		)
+
+	def test_customer_details_permission(self):
+		lead = make_lead()
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(get_user_without_roles())
+		self.assertRaises(
+			frappe.PermissionError, get_customer_details_for_form, "Lead", lead.name,
+		)
+
+	def test_determine_party_permission(self):
+		opportunity = make_opportunity()
+		feedback = frappe.new_doc("Customer Feedback")
+		feedback.update({"reference_doctype": "Opportunity", "reference_name": opportunity.name})
+
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(get_user_without_roles())
+		self.assertRaises(frappe.PermissionError, feedback.determine_party_from_reference_name)
+		self.assertFalse(feedback.party_name)
 
 	def test_missing_reference(self):
 		self.assertRaises(

@@ -310,13 +310,10 @@ crm.Appointment = class Appointment extends crm.QuickContacts {
 
 		if (me.frm.doc.appointment_for && me.frm.doc.party_name) {
 			frappe.call({
-				method: "crm.crm.doctype.appointment.appointment.get_customer_details",
+				method: "crm.crm.doctype.appointment.appointment.get_customer_details_for_form",
 				args: {
-					args: {
-						doctype: me.frm.doc.doctype,
-						appointment_for: me.frm.doc.appointment_for,
-						party_name: me.frm.doc.party_name,
-					},
+					appointment_for: me.frm.doc.appointment_for,
+					party_name: me.frm.doc.party_name,
 				},
 				callback: function(r) {
 					if (r.message && !r.exc) {

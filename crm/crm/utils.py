@@ -4,7 +4,6 @@ from frappe.contacts.doctype.contact.contact import get_default_contact
 from frappe.utils import cint, cstr
 
 
-@frappe.whitelist()
 def get_primary_contact(doctype: str, name: str | None):
 	primary_contact = frappe.utils.call_hook_method("get_primary_contact", doctype, name)
 	return primary_contact or get_default_contact(doctype, name)
@@ -20,7 +19,6 @@ def get_primary_address(doctype: str, name: str | None, shipping_address: bool =
 	return primary_address or get_default_address(doctype, name)
 
 
-@frappe.whitelist()
 def get_shipping_address(doctype: str, name: str | None):
 	shipping_address = frappe.utils.call_hook_method("get_shipping_address", doctype, name)
 
@@ -112,6 +110,7 @@ def get_last_interaction(contact: str | None = None, lead: str | None = None):
 		query_condition = ""
 		values = []
 		contact = frappe.get_doc("Contact", contact)
+		contact.check_permission("read")
 		for link in contact.links:
 			if link.link_doctype == "Customer":
 				last_issue = get_last_issue_from_customer(link.link_name)
@@ -131,6 +130,7 @@ def get_last_interaction(contact: str | None = None, lead: str | None = None):
 			""".format(query_condition), values, as_dict=1)  # nosec
 
 	if lead:
+		frappe.has_permission("Lead", "read", lead, throw=True)
 		last_communication = frappe.get_all("Communication", filters={
 			"reference_doctype": "Lead",
 			"reference_name": lead,
