@@ -147,6 +147,13 @@ class TestOpportunity(CRMTestCase):
 		frappe.set_user(user)
 		self.assertEqual(get_customer_details_for_form("Lead", lead.name).customer_name, "Read Check Traders")
 
+	def test_mark_as_lost_without_reasons(self):
+		opportunity = make_opportunity()
+		opportunity.set_is_lost(1)
+		opportunity.reload()
+		self.assertEqual(opportunity.status, "Lost")
+		self.assertFalse(opportunity.lost_reasons)
+
 	def test_mark_as_lost_with_lost_date(self):
 		opportunity = make_opportunity()
 		opportunity.set_is_lost(1, lost_reasons_list=[], lost_date=add_days(nowdate(), -3))
