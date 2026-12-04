@@ -13,6 +13,7 @@ from crm.crm.doctype.opportunity.opportunity import (
 	Opportunity,
 	auto_mark_opportunity_as_lost,
 	create_opportunity_from_communication,
+	get_customer_details_for_form,
 	get_events,
 	make_opportunity_from_lead_form,
 	schedule_follow_up,
@@ -21,7 +22,7 @@ from crm.crm.doctype.opportunity.opportunity import (
 	submit_communication_with_action,
 	trigger_recall_lost_opportunities,
 )
-from crm.tests.utils import CRMTestCase, get_user_without_roles
+from crm.tests.utils import CRMTestCase, get_user_without_roles, share_doc
 
 
 class TestOpportunity(CRMTestCase):
@@ -122,6 +123,29 @@ class TestOpportunity(CRMTestCase):
 		# A Lost Opportunity stays Lost on save
 		opportunity.save()
 		self.assertEqual(opportunity.status, "Lost")
+
+	def test_mark_as_lost_permission(self):
+		# Read on the Opportunity isn't enough to mark it lost
+		opportunity = make_opportunity()
+		user = get_user_without_roles()
+		share_doc("Opportunity", opportunity.name, user)
+
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(user)
+		self.assertRaises(frappe.PermissionError, opportunity.set_is_lost, 1, [])
+
+	def test_customer_details_permission(self):
+		lead = make_lead(company_name="Read Check Traders")
+		user = get_user_without_roles()
+
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(user)
+		self.assertRaises(frappe.PermissionError, get_customer_details_for_form, "Lead", lead.name)
+
+		frappe.set_user("Administrator")
+		share_doc("Lead", lead.name, user)
+		frappe.set_user(user)
+		self.assertEqual(get_customer_details_for_form("Lead", lead.name).customer_name, "Read Check Traders")
 
 	def test_mark_as_lost_without_reasons(self):
 		opportunity = make_opportunity()

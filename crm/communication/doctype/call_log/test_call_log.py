@@ -9,7 +9,7 @@ from frappe.utils import add_days, now_datetime
 from crm.communication.doctype.call_log.call_log import add_call_summary
 from crm.crm.doctype.lead.test_lead import make_lead
 from crm.crm.utils import get_last_interaction
-from crm.tests.utils import CRMTestCase
+from crm.tests.utils import CRMTestCase, get_user_without_roles
 
 # Links to ERPNext DocTypes, which don't exist on a site with only crm
 test_ignore = ["Employee"]
@@ -119,6 +119,22 @@ class TestCallLog(CRMTestCase):
 		)
 		self.assertEqual(len(comment), 1)
 		self.assertIn("Customer wants a callback", comment[0])
+
+	def test_add_call_summary_permission(self):
+		call_log = make_call_log()
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(get_user_without_roles())
+		self.assertRaises(frappe.PermissionError, add_call_summary, call_log.name, "Customer wants a callback")
+
+	def test_last_interaction_permission(self):
+		lead = make_lead()
+		contact = make_contact("03001112288")
+
+		self.addCleanup(frappe.set_user, "Administrator")
+		frappe.set_user(get_user_without_roles())
+		for kwargs in ({"lead": lead.name}, {"contact": contact.name}):
+			with self.subTest(**kwargs):
+				self.assertRaises(frappe.PermissionError, get_last_interaction, **kwargs)
 
 	def test_last_interaction_is_newest_communication(self):
 		lead = make_lead()

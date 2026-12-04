@@ -90,14 +90,11 @@ crm.CustomerFeedback = class CustomerFeedback extends frappe.ui.form.Controller 
 	get_customer_details() {
 		if (this.frm.doc.feedback_from && this.frm.doc.party_name) {
 			return frappe.call({
-				method: "crm.crm.doctype.customer_feedback.customer_feedback.get_customer_details",
+				method: "crm.crm.doctype.customer_feedback.customer_feedback.get_customer_details_for_form",
 				args: {
-					args: {
-						doctype: this.frm.doc.doctype,
-						feedback_from: this.frm.doc.feedback_from,
-						party_name: this.frm.doc.party_name,
-						project: this.frm.doc.project,
-					},
+					feedback_from: this.frm.doc.feedback_from,
+					party_name: this.frm.doc.party_name,
+					project: this.frm.doc.project,
 				},
 				callback: (r) => {
 					if (r.message && !r.exc) {
