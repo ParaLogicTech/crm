@@ -1,8 +1,6 @@
 # Copyright (c) 2023, Frappe Technologies Pvt. Ltd. and contributors
 # For license information, please see license.txt
 
-import json
-
 import frappe
 from frappe import _
 from frappe.model.document import Document
@@ -203,29 +201,26 @@ def get_customer_details_for_form(feedback_from: str, party_name: str, project: 
 	return get_customer_details({"feedback_from": feedback_from, "party_name": party_name, "project": project})
 
 
-def get_customer_details(args: str | dict):
+def get_customer_details(doc: dict):
 	from frappe.model.base_document import get_controller
 
-	if isinstance(args, str):
-		args = json.loads(args)
-
-	args = frappe._dict(args)
+	doc = frappe._dict(doc)
 	out = frappe._dict()
 
-	if not args.feedback_from or not args.party_name:
+	if not doc.feedback_from or not doc.party_name:
 		return out
 
 	feedback_controller = get_controller("Customer Feedback")
-	feedback_controller.validate_feedback_from(args.feedback_from)
+	feedback_controller.validate_feedback_from(doc.feedback_from)
 
-	party = frappe.get_cached_doc(args.feedback_from, args.party_name)
+	party = frappe.get_cached_doc(doc.feedback_from, doc.party_name)
 
 	if party.doctype == "Lead":
 		out.customer_name = party.company_name or party.lead_name
 	else:
 		out.customer_name = party.get("customer_name")
 
-	out.update(get_customer_feedback_contact_details(args))
+	out.update(get_customer_feedback_contact_details(doc))
 
 	return out
 

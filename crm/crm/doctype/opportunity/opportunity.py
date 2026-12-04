@@ -261,22 +261,19 @@ def get_customer_details_for_form(opportunity_from: str, party_name: str):
 	return get_customer_details({"opportunity_from": opportunity_from, "party_name": party_name})
 
 
-def get_customer_details(args: str | dict):
+def get_customer_details(doc: dict):
 	from frappe.model.base_document import get_controller
 
-	if isinstance(args, str):
-		args = json.loads(args)
-
-	args = frappe._dict(args)
+	doc = frappe._dict(doc)
 	out = frappe._dict()
 
-	if not args.opportunity_from or not args.party_name:
+	if not doc.opportunity_from or not doc.party_name:
 		frappe.throw(_("Party is mandatory"))
 
 	opportunity_controller = get_controller("Opportunity")
-	opportunity_controller.validate_opportunity_from(args.opportunity_from)
+	opportunity_controller.validate_opportunity_from(doc.opportunity_from)
 
-	party = frappe.get_cached_doc(args.opportunity_from, args.party_name)
+	party = frappe.get_cached_doc(doc.opportunity_from, doc.party_name)
 
 	# Customer Name
 	if party.doctype == "Lead":
@@ -292,14 +289,14 @@ def get_customer_details(args: str | dict):
 	lead = party if party.doctype == "Lead" else None
 
 	# Address
-	out.customer_address = args.customer_address
+	out.customer_address = doc.customer_address
 	if not out.customer_address and party.doctype != "Lead":
 		out.customer_address = get_primary_address(party.doctype, party.name)
 
 	out.address_display = render_address(out.customer_address, lead=lead)
 
 	# Contact
-	out.contact_person = args.contact_person
+	out.contact_person = doc.contact_person
 	if not out.contact_person and party.doctype != "Lead":
 		out.contact_person = get_primary_contact(party.doctype, party.name)
 

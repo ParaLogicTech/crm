@@ -2,7 +2,6 @@
 # For license information, please see license.txt
 
 import datetime
-import json
 
 import frappe
 from frappe import _
@@ -884,22 +883,19 @@ def get_customer_details_for_form(appointment_for: str, party_name: str):
 	return get_customer_details({"appointment_for": appointment_for, "party_name": party_name})
 
 
-def get_customer_details(args: str | dict):
+def get_customer_details(doc: dict):
 	from frappe.model.base_document import get_controller
 
-	if isinstance(args, str):
-		args = json.loads(args)
-
-	args = frappe._dict(args)
+	doc = frappe._dict(doc)
 	out = frappe._dict()
 
-	if not args.appointment_for or not args.party_name:
+	if not doc.appointment_for or not doc.party_name:
 		party = frappe._dict()
 	else:
 		appointment_controler = get_controller("Appointment")
-		appointment_controler.validate_appointment_for(args.appointment_for)
+		appointment_controler.validate_appointment_for(doc.appointment_for)
 
-		party = frappe.get_cached_doc(args.appointment_for, args.party_name)
+		party = frappe.get_cached_doc(doc.appointment_for, doc.party_name)
 
 	# Customer Name
 	if party.doctype == "Lead":
@@ -915,20 +911,20 @@ def get_customer_details(args: str | dict):
 	lead = party if party.doctype == "Lead" else None
 
 	# Address
-	out.customer_address = args.customer_address
+	out.customer_address = doc.customer_address
 	if not out.customer_address and party.doctype != "Lead":
 		out.customer_address = get_primary_address(party.doctype, party.name)
 
 	out.address_display = render_address(out.customer_address, lead=lead)
 
 	# Contact
-	out.contact_person = args.contact_person
+	out.contact_person = doc.contact_person
 	if not out.contact_person and party.doctype != "Lead":
 		out.contact_person = get_primary_contact(party.doctype, party.name)
 
 	out.update(_get_contact_details(out.contact_person, lead=lead))
 
-	out.secondary_contact_person = args.secondary_contact_person
+	out.secondary_contact_person = doc.secondary_contact_person
 	secondary_contact_details = _get_contact_details(out.secondary_contact_person)
 	secondary_contact_details = {"secondary_" + k: v for k, v in secondary_contact_details.items()}
 	out.update(secondary_contact_details)
