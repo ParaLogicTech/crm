@@ -159,11 +159,7 @@ def get_pr_body(app, version, bump, changes, notes_file):
 	lines = [f"Bumps `{app}` to `{version}` ({bump}). Merging this pull request publishes the GitHub release."]
 
 	if notes_file:
-		lines += [
-			"",
-			f"System Managers see `{notes_file}` once their site is updated. Edit it in this pull request before "
-			"merging if the wording needs work.",
-		]
+		lines += ["", f"System Managers see `{notes_file}` once their site is updated. Edit it here before merging."]
 	else:
 		lines += ["", "No pull request has release notes, so System Managers see nothing for this release."]
 
