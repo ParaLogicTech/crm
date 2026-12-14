@@ -109,7 +109,8 @@ Versions are `15.MINOR.PATCH`, numbered by this repository (not ERPNext's). On e
 `version-15`, the Prepare Release workflow opens a release pull request:
 - a minor release when a merged pull request's title starts with `feat`, a patch release otherwise;
 - the merged pull requests' release notes, collected into `crm/change_log/v15/v15_MINOR_PATCH.md`. Edit them in the
-  release pull request if needed. System Managers see them after their site is updated.
+  release pull request if needed, keeping each item on one line (GitHub's release page shows every line break).
+  System Managers see them after their site is updated.
 
 Merging it publishes the [GitHub release](https://github.com/ParaLogicTech/crm/releases).
 

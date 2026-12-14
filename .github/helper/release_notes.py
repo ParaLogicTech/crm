@@ -147,12 +147,21 @@ def write_notes(app, version, changes):
 
 
 def get_bullets(notes):
-	"""A list in the notes keeps its items; plain text becomes one item"""
-	lines = [line.strip() for line in notes.splitlines() if line.strip()]
-	if all(re.match(r"^[-*]\s+", line) for line in lines):
-		return [re.sub(r"^[-*]\s+", "", line) for line in lines]
+	"""A list in the notes keeps its items; plain text becomes one item. Wrapped lines are joined, since GitHub
+	shows every line break of a release's text."""
+	bullets = []
+	for line in notes.splitlines():
+		line = line.strip()
+		if not line:
+			continue
 
-	return [" ".join(lines)]
+		item = re.match(r"^[-*]\s+(.*)", line)
+		if item or not bullets:
+			bullets.append(item[1] if item else line)
+		else:
+			bullets[-1] += " " + line
+
+	return bullets
 
 
 def get_pr_body(app, version, bump, changes, notes_file):
