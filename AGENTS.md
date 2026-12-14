@@ -78,7 +78,12 @@ and `frappe.has_permission(…, throw=True)` for doctypes.
   hand-edit DocType JSON. Run `bench --site <site> migrate` before inspecting or saving anything stored as JSON
   (DocTypes, Reports, Print Formats, Workspaces, …): saving from an out-of-date database exports the old version and
   undoes newer changes in the repo.
-- **Commit messages** follow Conventional Commits (`fix: …`, `feat: …`, `docs: …`), one subject line.
+- **Commit messages** follow Conventional Commits (`fix: …`, `feat: …`, `docs: …`), one subject line. So do pull
+  request titles: `feat` makes the next release a minor one, anything else a patch.
+- **Release notes**: a pull request users will notice fills in the template's "Release notes" section with one or two
+  plain sentences for System Managers, no code names. Leave it empty for tests, CI and refactors. Outside a
+  release pull request, don't edit `__version__` or `crm/change_log/`: the Prepare Release workflow writes them
+  (see README "Releases").
 - **No customer details**: don't name clients or quote client data in code, comments, commits or pull requests.
   Describe cases generically.
 
