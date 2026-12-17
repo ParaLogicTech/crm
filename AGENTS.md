@@ -65,8 +65,8 @@ and `frappe.has_permission(…, throw=True)` for doctypes.
   a continued line, and add a trailing comma after the last item of a multi-line call, list or dict. When a call or
   signature gets too long for one line, put each argument or parameter on its own line. JS: semicolons, `function()`
   (no space), `{key: value}` (no spaces inside braces), `(x) =>`. More in [Conventions](#conventions).
-- **Tests**: the test suite is maintained and CI must pass. Add or update tests for every change, and run them with
-  `bench --site <test-site> run-tests --app crm` on a site with only frappe and crm installed.
+- **Tests**: the test suite is maintained and CI must pass. Add or update tests for every change in behaviour, and
+  run them with `bench --site <test-site> run-tests --app crm` on a site with only frappe and crm installed.
 - **Cross-repo changes**: a pull request that needs an unmerged frappe change names that pull request in its
   description on a "Depends on" line; CI tests against its branch.
 - **Whitelisted methods**: new or changed ones get type hints that match what callers send (frappe validates them; see
@@ -80,24 +80,26 @@ and `frappe.has_permission(…, throw=True)` for doctypes.
   undoes newer changes in the repo.
 - **Commit messages** follow Conventional Commits (`fix: …`, `feat: …`, `docs: …`), one subject line. So do pull
   request titles: `feat` makes the next release a minor one, anything else a patch.
-- **Release notes**: a pull request users will notice fills in the template's "Release notes" section with one or two
-  plain sentences for System Managers, no code names. Leave it empty for tests, CI and refactors. Outside a
-  release pull request, don't edit `__version__` or `crm/change_log/`: the Prepare Release workflow writes them
-  (see README "Releases").
+- **Release notes**: a pull request users will notice fills in the template's "Release notes" section with one short
+  sentence for System Managers on what they'll notice, no code names. Leave it empty for tests, CI and refactors.
+  Outside a release pull request, don't edit `__version__` or `crm/change_log/`: the Prepare Release workflow
+  writes them (see README "Releases").
 - **No customer details**: don't name clients or quote client data in code, comments, commits or pull requests.
   Describe cases generically.
 
 ## Conventions
 
-- **Comments**: skip them where the code is easy to read or the name already says what it does (no "# Get the
-  customer" above `get_customer()`, no "Validates the document" docstring on `validate()`). Do comment tricky logic,
-  non-obvious business rules, workarounds, and why an override exists. A short comment labelling a step inside a long
-  method is fine.
+- **Comments**: minimal. Most code needs none. Add one short line only where a reader would otherwise get it wrong
+  (a workaround, a trap, why an override exists), saying why, not what. Don't restate the code, repeat a comment, or
+  describe the change: that belongs in the pull request.
 - **Names**: name functions for what they do (`set_default_dimensions`, not `update_dimension`). A variable means what
   its name says: don't fold extra conditions into it (`has_company` stays "has a company field"). Put hardcoded
   exceptions in a short, named list (`exclude_doctypes`) so they can be extended.
 - **Module layout**: classes first, module-level functions below them. A function goes below the code that calls it
   (`validate_budget_against` above `get_budget_against_doctypes`).
+- **Status updates**: a document that affects another's status notifies it, and the other document decides and sets
+  its own status. The caller doesn't dictate it.
+- **Multi-line calls**: assign a multi-line query or `get_all` result to a variable before passing it on.
 - **Conditions**: one early return per reason (`if (is_excluded) return;`), and plain conditions like
   `!a && !b && !c` over `!(a || b || c)`. Don't add flags or options for hypothetical future cases.
 - **Lists of similar calls** (e.g. the `update_*(bootinfo)` calls in `boot_session`): keep the list's order when
@@ -107,7 +109,8 @@ and `frappe.has_permission(…, throw=True)` for doctypes.
 - **Division**: guard any divisor that can be 0 or empty (qty, exchange or conversion rates, totals), with a fallback
   that fits the case, usually 0: `amount / qty if qty else 0`, `qty ? amount / qty : 0`. An exchange rate is 0 until
   the user enters it when none is on record for the date.
-- **JS loops**: `for (let x of list)`, not `.forEach()`.
+- **JS**: loops are `for (let x of list)`, not `.forEach()`. New code uses `this` and arrow callbacks; `let me = this`
+  is the old style, fine where it's already used.
 - **Form scripts** (`frappe.ui.form.on` objects and controller classes):
   - Handler order: lifecycle events first (`setup`, `onload`, `refresh`, then the helpers `refresh` uses such as
     `setup_buttons` or `setup_dashboard`), then field triggers. `company` is the first field trigger.
