@@ -24,10 +24,15 @@ crm.AppointmentSlotPicker = Class.extend({
 
 		me.timeslots = [];
 		me.holiday = null;
+		me.advance_booking_days = 0;
+		me.exceeds_advance_booking_days = false;
 
 		if (me.frm.doc.__onload && me.frm.doc.__onload.appointment_timeslots_data) {
-			me.timeslots = me.frm.doc.__onload.appointment_timeslots_data.timeslots;
-			me.holiday = me.frm.doc.__onload.appointment_timeslots_data.holiday;
+			let data = me.frm.doc.__onload.appointment_timeslots_data;
+			me.timeslots = data.timeslots;
+			me.holiday = data.holiday;
+			me.advance_booking_days = data.advance_booking_days;
+			me.exceeds_advance_booking_days = data.exceeds_advance_booking_days;
 			me.render_slot_picker();
 		} else {
 			me.load_slots_and_render();
@@ -54,6 +59,8 @@ crm.AppointmentSlotPicker = Class.extend({
 					if (r.message && !r.exc) {
 						me.timeslots = r.message.timeslots;
 						me.holiday = r.message.holiday;
+						me.advance_booking_days = r.message.advance_booking_days;
+						me.exceeds_advance_booking_days = r.message.exceeds_advance_booking_days;
 						me.render_slot_picker();
 					}
 				},
@@ -61,6 +68,8 @@ crm.AppointmentSlotPicker = Class.extend({
 		} else {
 			me.timeslots = [];
 			me.holiday = null;
+			me.advance_booking_days = 0;
+			me.exceeds_advance_booking_days = false;
 			me.render_slot_picker();
 		}
 	},
@@ -72,6 +81,11 @@ crm.AppointmentSlotPicker = Class.extend({
 			if (this.holiday) {
 				this.render_message(__("{0} is a holiday: {1}",
 					[moment(this.frm.doc.scheduled_date).format("dddd, D MMMM, YYYY"), this.holiday]));
+			}
+
+			if (this.exceeds_advance_booking_days) {
+				this.render_message(__("{0} is beyond the advance booking limit of {1} days",
+					[moment(this.frm.doc.scheduled_date).format("dddd, D MMMM, YYYY"), this.advance_booking_days]));
 			}
 
 			if (this.timeslots && this.timeslots.length) {

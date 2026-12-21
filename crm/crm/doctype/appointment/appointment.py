@@ -227,8 +227,8 @@ class Appointment(StatusUpdater):
 				timeslot_str,
 			), raise_exception=appointment_type_doc.validate_past_timeslot)
 
-		advance_days = date_diff(getdate(self.scheduled_dt), today())
-		if cint(appointment_type_doc.advance_booking_days) and advance_days > cint(appointment_type_doc.advance_booking_days):
+		if appointment_type_doc.exceeds_advance_booking_days(self.scheduled_dt):
+			advance_days = date_diff(getdate(self.scheduled_dt), today())
 			frappe.msgprint(_("Scheduled Date {0} is {1} days in advance")
 				.format(frappe.bold(frappe.format(getdate(self.scheduled_date))), frappe.bold(advance_days)),
 				raise_exception=appointment_type_doc.validate_availability)
@@ -670,6 +670,8 @@ def get_appointment_timeslots(
 
 	out = frappe._dict({
 		"holiday": None,
+		"advance_booking_days": cint(appointment_type_doc.advance_booking_days),
+		"exceeds_advance_booking_days": False,
 		"timeslots": [],
 	})
 
@@ -679,8 +681,12 @@ def get_appointment_timeslots(
 	scheduled_date = getdate(scheduled_date)
 
 	out.holiday = appointment_type_doc.is_holiday(scheduled_date)
+	out.exceeds_advance_booking_days = appointment_type_doc.exceeds_advance_booking_days(scheduled_date)
 
-	if out.holiday and cint(appointment_type_doc.validate_availability):
+	validate_availability = cint(appointment_type_doc.validate_availability)
+	if validate_availability and out.holiday:
+		return out
+	if validate_availability and out.exceeds_advance_booking_days:
 		return out
 
 	timeslots = appointment_type_doc.get_timeslots(scheduled_date)
@@ -740,13 +746,13 @@ def get_appointment_timeslots_for_daterange(appointment_type: str, from_date: st
 		booked_appointments_map.setdefault(d.scheduled_date, []).append(d)
 
 	holidays_set = set(appointment_type_doc.get_holidays(from_date, to_date))
-	block_holidays = cint(appointment_type_doc.validate_availability)
+	validate_availability = cint(appointment_type_doc.validate_availability)
 
 	dates_map = {}
 	current_date = from_date
 	while current_date <= to_date:
 		is_holiday = current_date in holidays_set
-		if is_holiday and block_holidays:
+		if validate_availability and (is_holiday or appointment_type_doc.exceeds_advance_booking_days(current_date)):
 			timeslots = []
 		else:
 			timeslots = appointment_type_doc.get_timeslots(current_date) or []

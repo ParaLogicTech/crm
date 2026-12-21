@@ -443,6 +443,40 @@ class TestAppointment(CRMTestCase):
 			[(getdate(date), True, 2, 2), (getdate(next_date), False, 2, 2)],
 		)
 
+	def test_no_timeslots_after_advance_booking_days(self):
+		date = add_days(nowdate(), 1)
+		next_date = add_days(date, 1)
+		slots = [get_slot(date, "09:00", "11:00"), get_slot(next_date, "09:00", "11:00")]
+
+		appointment_type = make_appointment_type(validate_availability=1, advance_booking_days=1, slots=slots)
+		out = get_appointment_timeslots(date, appointment_type.name)
+		self.assertEqual((out.advance_booking_days, out.exceeds_advance_booking_days, len(out.timeslots)), (1, False, 2))
+		out = get_appointment_timeslots(next_date, appointment_type.name)
+		self.assertEqual((out.advance_booking_days, out.exceeds_advance_booking_days, out.timeslots), (1, True, []))
+
+		appointment_type = make_appointment_type(validate_availability=0, advance_booking_days=1, slots=slots)
+		out = get_appointment_timeslots(next_date, appointment_type.name)
+		self.assertEqual((out.advance_booking_days, out.exceeds_advance_booking_days, len(out.timeslots)), (1, True, 2))
+
+	def test_no_timeslots_for_daterange_after_advance_booking_days(self):
+		date = add_days(nowdate(), 1)
+		next_date = add_days(date, 1)
+		slots = [get_slot(date, "09:00", "11:00"), get_slot(next_date, "09:00", "11:00")]
+
+		appointment_type = make_appointment_type(validate_availability=1, advance_booking_days=1, slots=slots)
+		out = get_appointment_timeslots_for_daterange(appointment_type.name, date, next_date)
+		self.assertEqual(
+			[(d.date, d.no_of_timeslots, d.available_timeslots) for d in out],
+			[(getdate(date), 2, 2), (getdate(next_date), 0, 0)],
+		)
+
+		appointment_type = make_appointment_type(validate_availability=0, advance_booking_days=1, slots=slots)
+		out = get_appointment_timeslots_for_daterange(appointment_type.name, date, next_date)
+		self.assertEqual(
+			[(d.date, d.no_of_timeslots, d.available_timeslots) for d in out],
+			[(getdate(date), 2, 2), (getdate(next_date), 2, 2)],
+		)
+
 	def test_get_events(self):
 		date = add_days(nowdate(), 2)
 		submitted = make_appointment(scheduled_dt=get_dt(date, "10:00"), submit=True)
