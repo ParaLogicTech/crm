@@ -680,6 +680,10 @@ def get_appointment_timeslots(
 
 	out.holiday = appointment_type_doc.is_holiday(scheduled_date)
 
+	# no bookable slots on a holiday when availability is enforced
+	if out.holiday and cint(appointment_type_doc.validate_availability):
+		return out
+
 	timeslots = appointment_type_doc.get_timeslots(scheduled_date)
 	no_of_agents = cint(appointment_type_doc.number_of_agents)
 
@@ -737,11 +741,17 @@ def get_appointment_timeslots_for_daterange(appointment_type: str, from_date: st
 		booked_appointments_map.setdefault(d.scheduled_date, []).append(d)
 
 	holidays_set = set(appointment_type_doc.get_holidays(from_date, to_date))
+	block_holidays = cint(appointment_type_doc.validate_availability)
 
 	dates_map = {}
 	current_date = from_date
 	while current_date <= to_date:
-		timeslots = appointment_type_doc.get_timeslots(current_date) or []
+		is_holiday = current_date in holidays_set
+		
+		if is_holiday and block_holidays:
+			timeslots = []
+		else:
+			timeslots = appointment_type_doc.get_timeslots(current_date) or []
 
 		date_obj = frappe._dict({
 			"date": current_date,
