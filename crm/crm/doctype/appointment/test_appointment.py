@@ -443,19 +443,22 @@ class TestAppointment(CRMTestCase):
 			[(getdate(date), True, 2, 2), (getdate(next_date), False, 2, 2)],
 		)
 
-	def test_no_timeslots_beyond_advance_booking_days(self):
+	def test_no_timeslots_after_advance_booking_days(self):
 		date = add_days(nowdate(), 1)
 		next_date = add_days(date, 1)
 		slots = [get_slot(date, "09:00", "11:00"), get_slot(next_date, "09:00", "11:00")]
 
 		appointment_type = make_appointment_type(validate_availability=1, advance_booking_days=1, slots=slots)
-		self.assertEqual(len(get_appointment_timeslots(date, appointment_type.name).timeslots), 2)
-		self.assertEqual(get_appointment_timeslots(next_date, appointment_type.name).timeslots, [])
+		out = get_appointment_timeslots(date, appointment_type.name)
+		self.assertEqual((out.advance_booking_days, out.exceeds_advance_booking_days, len(out.timeslots)), (1, False, 2))
+		out = get_appointment_timeslots(next_date, appointment_type.name)
+		self.assertEqual((out.advance_booking_days, out.exceeds_advance_booking_days, out.timeslots), (1, True, []))
 
 		appointment_type = make_appointment_type(validate_availability=0, advance_booking_days=1, slots=slots)
-		self.assertEqual(len(get_appointment_timeslots(next_date, appointment_type.name).timeslots), 2)
+		out = get_appointment_timeslots(next_date, appointment_type.name)
+		self.assertEqual((out.advance_booking_days, out.exceeds_advance_booking_days, len(out.timeslots)), (1, True, 2))
 
-	def test_no_timeslots_for_daterange_beyond_advance_booking_days(self):
+	def test_no_timeslots_for_daterange_after_advance_booking_days(self):
 		date = add_days(nowdate(), 1)
 		next_date = add_days(date, 1)
 		slots = [get_slot(date, "09:00", "11:00"), get_slot(next_date, "09:00", "11:00")]

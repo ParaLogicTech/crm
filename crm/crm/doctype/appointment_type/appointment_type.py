@@ -135,7 +135,7 @@ class AppointmentType(Document):
 
 		return timeslot_range
 
-	def is_beyond_advance_booking_days(self, date):
+	def exceeds_advance_booking_days(self, date):
 		advance_booking_days = cint(self.advance_booking_days)
 		return bool(advance_booking_days) and date_diff(getdate(date), today()) > advance_booking_days
 
