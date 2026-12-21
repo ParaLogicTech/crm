@@ -6,7 +6,7 @@ import datetime
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import cint, combine_datetime, get_datetime, getdate
+from frappe.utils import cint, combine_datetime, date_diff, get_datetime, getdate, today
 
 
 class AppointmentType(Document):
@@ -134,6 +134,10 @@ class AppointmentType(Document):
 		) for d in timeslot_rows]
 
 		return timeslot_range
+
+	def is_beyond_advance_booking_days(self, date):
+		advance_booking_days = cint(self.advance_booking_days)
+		return bool(advance_booking_days) and date_diff(getdate(date), today()) > advance_booking_days
 
 	def is_holiday(self, date):
 		return False
