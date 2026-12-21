@@ -404,6 +404,45 @@ class TestAppointment(CRMTestCase):
 			add_days(date, -1),
 		)
 
+	def test_no_timeslots_on_holiday(self):
+		date = add_days(nowdate(), 2)
+		slots = [get_slot(date, "09:00", "11:00")]
+
+		appointment_type = make_appointment_type(validate_availability=1, slots=slots)
+		with holiday_on(appointment_type, date):
+			out = get_appointment_timeslots(date, appointment_type.name)
+		self.assertEqual(out.holiday, "Test Holiday")
+		self.assertEqual(out.timeslots, [])
+
+		appointment_type = make_appointment_type(validate_availability=0, slots=slots)
+		with holiday_on(appointment_type, date):
+			out = get_appointment_timeslots(date, appointment_type.name)
+		self.assertEqual(out.holiday, "Test Holiday")
+		self.assertEqual(
+			[d.timeslot_start for d in out.timeslots], [get_dt(date, "09:00"), get_dt(date, "10:00")],
+		)
+
+	def test_no_timeslots_for_daterange_on_holiday(self):
+		date = add_days(nowdate(), 2)
+		next_date = add_days(date, 1)
+		slots = [get_slot(date, "09:00", "11:00"), get_slot(next_date, "09:00", "11:00")]
+
+		appointment_type = make_appointment_type(validate_availability=1, slots=slots)
+		with holiday_on(appointment_type, date):
+			out = get_appointment_timeslots_for_daterange(appointment_type.name, date, next_date)
+		self.assertEqual(
+			[(d.date, d.is_holiday, d.no_of_timeslots, d.available_timeslots) for d in out],
+			[(getdate(date), True, 0, 0), (getdate(next_date), False, 2, 2)],
+		)
+
+		appointment_type = make_appointment_type(validate_availability=0, slots=slots)
+		with holiday_on(appointment_type, date):
+			out = get_appointment_timeslots_for_daterange(appointment_type.name, date, next_date)
+		self.assertEqual(
+			[(d.date, d.is_holiday, d.no_of_timeslots, d.available_timeslots) for d in out],
+			[(getdate(date), True, 2, 2), (getdate(next_date), False, 2, 2)],
+		)
+
 	def test_get_events(self):
 		date = add_days(nowdate(), 2)
 		submitted = make_appointment(scheduled_dt=get_dt(date, "10:00"), submit=True)
@@ -749,6 +788,15 @@ def make_confirmed_appointment(scheduled_dt):
 
 def reminders_enabled(enabled=True):
 	return patch("crm.crm.doctype.appointment.appointment.automated_reminder_enabled", return_value=enabled)
+
+
+def holiday_on(appointment_type, date):
+	# crm has no holiday list of its own (erpnext adds it), and other apps may override the controller
+	return patch.multiple(
+		type(appointment_type),
+		is_holiday=lambda self, d: "Test Holiday" if getdate(d) == getdate(date) else None,
+		get_holidays=lambda self, from_date, to_date: [getdate(date)],
+	)
 
 
 def run_scheduler_job(job):

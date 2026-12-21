@@ -680,7 +680,6 @@ def get_appointment_timeslots(
 
 	out.holiday = appointment_type_doc.is_holiday(scheduled_date)
 
-	# no bookable slots on a holiday when availability is enforced
 	if out.holiday and cint(appointment_type_doc.validate_availability):
 		return out
 
@@ -747,7 +746,6 @@ def get_appointment_timeslots_for_daterange(appointment_type: str, from_date: st
 	current_date = from_date
 	while current_date <= to_date:
 		is_holiday = current_date in holidays_set
-		
 		if is_holiday and block_holidays:
 			timeslots = []
 		else:
@@ -757,7 +755,7 @@ def get_appointment_timeslots_for_daterange(appointment_type: str, from_date: st
 			"date": current_date,
 			"no_of_timeslots": len(timeslots),
 			"available_timeslots": 0,
-			"is_holiday": True if current_date in holidays_set else False,
+			"is_holiday": is_holiday,
 		})
 
 		timeslot_objs = []
