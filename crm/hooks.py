@@ -68,6 +68,12 @@ scheduler_events = {
 	],
 }
 
+# Newsletter sign-up moved from frappe to crm in v16. Websites and confirmation links sent before that use these paths
+override_whitelisted_methods = {
+	"frappe.email.doctype.newsletter.newsletter.subscribe": "crm.crm.newsletter.subscribe",
+	"frappe.email.doctype.newsletter.newsletter.confirm_subscription": "crm.crm.newsletter.confirm_subscription",
+}
+
 allowed_lead_form_opportunity_fields = ["source", "campaign", "information_source"]
 
 standard_queries = {

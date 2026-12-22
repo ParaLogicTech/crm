@@ -18,9 +18,10 @@ frappe fork → **crm** → ParaLogic's ERPNext fork → product and client apps
 
 ## Website API
 
-`make_opportunity_from_lead_form` (guest, POST) and the `crm.*` functions in `crm/public/js/website_utils.js` are
-called by website apps. Keep their arguments and behaviour backward compatible. Guests can send any value, so a new
-field they may set goes through the `allowed_lead_form_opportunity_fields` hook, never straight from the request.
+`make_opportunity_from_lead_form`, the newsletter sign-up in `crm/crm/newsletter.py` (guest, POST) and the `crm.*`
+functions in `crm/public/js/website_utils.js` are called by website apps. Keep their arguments and behaviour backward
+compatible. Guests can send any value, so a new field they may set goes through the
+`allowed_lead_form_opportunity_fields` hook, never straight from the request.
 
 ## Permission checks in whitelisted methods
 

@@ -49,7 +49,9 @@ server code.
   allowed_lead_form_opportunity_fields = ["lead_classification"]
   ```
 - **Newsletter**: `crm.subscribe_to_newsletter(opts, btn)` and `crm.bind_newsletter_subscription($input, $button, opts)`
-  subscribe an email address through frappe's newsletter.
+  add an email address to a frappe Email Group ("Website" unless one is given), after a confirmation email if the
+  group requires it. To write and send newsletters to the group, install
+  [frappe's newsletter app](https://github.com/frappe/newsletter).
 
 The arguments each function takes are documented in [website_utils.js](crm/public/js/website_utils.js).
 
