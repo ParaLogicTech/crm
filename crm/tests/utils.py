@@ -1,10 +1,10 @@
 import frappe
 from frappe.permissions import add_user_permission
 from frappe.share import add_docshare
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 
-class CRMTestCase(FrappeTestCase):
+class CRMTestCase(IntegrationTestCase):
 	"""Rolls back each test's changes, not just each class's, so tests don't see each other's records"""
 
 	def setUp(self):
@@ -14,7 +14,7 @@ class CRMTestCase(FrappeTestCase):
 
 	def rollback_test_changes(self):
 		frappe.db.rollback(save_point="crm_test")
-		frappe.db.value_cache = {}
+		frappe.db.value_cache.clear()
 
 	def make_restricted_user(self, roles, allow, for_value):
 		"""A user with these roles whose User Permission allows only `for_value` of `allow`"""

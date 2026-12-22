@@ -5,7 +5,7 @@ import json
 from unittest.mock import patch
 
 import frappe
-from frappe.tests.utils import change_settings, patch_hooks
+from frappe.tests import change_settings, patch_hooks
 from frappe.utils import add_days, getdate, now_datetime, nowdate
 
 from crm.crm.doctype.lead.test_lead import make_communication, make_lead
@@ -23,6 +23,9 @@ from crm.crm.doctype.opportunity.opportunity import (
 	trigger_recall_lost_opportunities,
 )
 from crm.tests.utils import CRMTestCase, get_user_without_roles, share_doc
+
+# The party is a Dynamic Link, which frappe doesn't follow when it creates test records
+EXTRA_TEST_RECORD_DEPENDENCIES = ["Lead"]
 
 
 class TestOpportunity(CRMTestCase):

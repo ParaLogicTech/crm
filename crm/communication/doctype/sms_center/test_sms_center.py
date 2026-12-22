@@ -14,7 +14,7 @@ from crm.crm.doctype.sales_person.test_sales_person import make_sales_person
 from crm.tests.utils import CRMTestCase
 
 # Links to ERPNext DocTypes, which don't exist on a site with only crm
-test_ignore = ["Customer", "Supplier", "Sales Partner", "Department", "Branch"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Customer", "Supplier", "Sales Partner", "Department", "Branch"]
 
 
 class TestSMSCenterReceivers(CRMTestCase):
@@ -98,7 +98,7 @@ class TestSMSCenterReceivers(CRMTestCase):
 class TestSMSCenterSending(CRMTestCase):
 	def test_send_sms_is_post_only(self):
 		# GET skips the CSRF check, so a link could otherwise send the SMS
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[SMSCenter.send_sms], ["POST"])
+		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[SMSCenter.send_sms], ("POST",))
 
 	def test_receiver_nos(self):
 		sms_center = frappe.get_doc("SMS Center")

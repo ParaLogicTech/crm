@@ -5,7 +5,7 @@ from datetime import timedelta
 from unittest.mock import patch
 
 import frappe
-from frappe.tests.utils import change_settings
+from frappe.tests import change_settings
 from frappe.utils import (
 	add_days,
 	formatdate,
