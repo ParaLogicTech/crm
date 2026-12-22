@@ -50,7 +50,7 @@ server code.
   ```
 - **Newsletter**: `crm.subscribe_to_newsletter(opts, btn)` and `crm.bind_newsletter_subscription($input, $button, opts)`
   add an email address to a frappe Email Group ("Website" unless one is given), after a confirmation email if the
-  group requires it. To write and send newsletters to the group, install
+  group requires it. Any other group has to exist already. To write and send newsletters to the group, install
   [frappe's newsletter app](https://github.com/frappe/newsletter).
 
 The arguments each function takes are documented in [website_utils.js](crm/public/js/website_utils.js).

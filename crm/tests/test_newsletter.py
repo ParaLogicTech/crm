@@ -57,6 +57,24 @@ class TestNewsletterSignup(CRMTestCase):
 		self.assertRaises(frappe.InvalidEmailAddressError, subscribe, "not an address")
 		self.assertRaises(frappe.ValidationError, subscribe, f"{EMAIL}, other@example.com")
 
+	def test_unknown_group(self):
+		self.assertRaisesRegex(frappe.ValidationError, "Email Group not found", subscribe, EMAIL, GROUP)
+		self.assertFalse(frappe.db.exists("Email Group", GROUP))
+
+		# a confirmation link for a group deleted since
+		params = get_signed_params({"email": EMAIL, "email_group": GROUP})
+		self.assertRaisesRegex(
+			frappe.ValidationError, "Email Group not found", self.open_confirmation_link, params,
+		)
+		self.assertFalse(frappe.db.exists("Email Group", GROUP))
+
+	def test_default_group_is_created(self):
+		default_group = get_default_email_group()
+		frappe.delete_doc("Email Group", default_group, ignore_permissions=True, ignore_missing=True)
+
+		self.assertEqual(subscribe(EMAIL, default_group), "subscribed")
+		self.assertTrue(frappe.db.exists("Email Group", default_group))
+
 	def test_email_verification(self):
 		self.make_group(require_email_verification=1)
 

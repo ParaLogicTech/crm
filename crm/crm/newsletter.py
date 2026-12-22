@@ -17,7 +17,7 @@ def subscribe(email: str, email_group: str | None = None):
 	if not email or "," in email:
 		frappe.throw(_("Please enter one email address"))
 
-	email_group = email_group or get_default_email_group()
+	email_group = get_valid_email_group(email_group)
 
 	member = get_member(email, email_group)
 	if member and not member.unsubscribed:
@@ -38,7 +38,7 @@ def confirm_subscription(email: str, email_group: str | None = None):
 	if not verify_request():
 		return
 
-	email_group = email_group or get_default_email_group()
+	email_group = get_valid_email_group(email_group)
 
 	member = get_member(email, email_group)
 	if not member:
@@ -108,6 +108,16 @@ def get_member(email, email_group):
 		["name", "unsubscribed"],
 		as_dict=True,
 	)
+
+
+def get_valid_email_group(email_group=None):
+	"""Visitors can only use existing groups, or the default one, which is created when first needed"""
+	default_group = get_default_email_group()
+	email_group = email_group or default_group
+	if email_group != default_group and not frappe.db.exists("Email Group", email_group):
+		frappe.throw(_("Email Group not found"))
+
+	return email_group
 
 
 def get_default_email_group():
