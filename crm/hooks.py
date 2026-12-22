@@ -7,6 +7,20 @@ app_description = "ParaLogic CRM"
 app_email = "info@paralogic.io"
 app_license = "GNU General Public License (v3)"
 
+add_to_apps_screen = [
+	{
+		"name": app_name,
+		"title": app_title,
+		"route": "/desk/crm",
+		"has_permission": "crm.crm.utils.has_app_permission",
+	},
+]
+
+# The CRM sidebar lists the Communication module's screens too, so that module gets no sidebar of its own
+code_only_modules = {
+	"Communication": ["CRM"],
+}
+
 # Whitelisted methods are for desk users; mark any a website user needs with @frappe.whitelist(allow_website=True)
 desk_only_whitelist = True
 

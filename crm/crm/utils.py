@@ -1,6 +1,7 @@
 import frappe
 from frappe.contacts.doctype.address.address import get_default_address
 from frappe.contacts.doctype.contact.contact import get_default_contact
+from frappe.permissions import is_system_user
 from frappe.utils import cint, cstr
 
 
@@ -176,6 +177,14 @@ def get_scheduled_employees_for_popup(communication_medium):
 	employee_emails = set([employee.user_id for employee in employees])
 
 	return employee_emails
+
+
+def has_app_permission():
+	"""Whether the user sees crm's icon on the home screen"""
+	if not is_system_user():
+		return False
+
+	return any(frappe.has_permission(doctype) for doctype in ("Lead", "Opportunity", "Appointment"))
 
 
 def strip_number(number):
