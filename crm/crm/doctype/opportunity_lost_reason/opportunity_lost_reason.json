@@ -16,8 +16,9 @@
    "unique": 1
   }
  ],
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2024-11-29 22:50:55.490161",
+ "modified": "2026-12-22 03:39:42.082473",
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "Opportunity Lost Reason",
@@ -76,7 +77,8 @@
   }
  ],
  "quick_entry": 1,
- "sort_field": "modified",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": []
 }
