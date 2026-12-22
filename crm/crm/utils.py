@@ -135,7 +135,7 @@ def get_last_interaction(contact: str | None = None, lead: str | None = None):
 			"reference_doctype": "Lead",
 			"reference_name": lead,
 			"sent_or_received": "Received",
-		}, fields=["name", "content"], order_by="`creation` DESC", limit=1)
+		}, fields=["name", "content"], order_by="creation desc", limit=1)
 
 	last_communication = last_communication[0] if last_communication else None
 
@@ -148,7 +148,7 @@ def get_last_interaction(contact: str | None = None, lead: str | None = None):
 def get_last_issue_from_customer(customer_name):
 	issues = frappe.get_all("Issue", {
 		"customer": customer_name,
-	}, ["name", "subject", "customer"], order_by="`creation` DESC", limit=1)
+	}, ["name", "subject", "customer"], order_by="creation desc", limit=1)
 
 	return issues[0] if issues else None
 
