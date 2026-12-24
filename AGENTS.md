@@ -18,9 +18,10 @@ frappe fork → **crm** → ParaLogic's ERPNext fork → product and client apps
 
 ## Website API
 
-`make_opportunity_from_lead_form` (guest, POST) and the `crm.*` functions in `crm/public/js/website_utils.js` are
-called by website apps. Keep their arguments and behaviour backward compatible. Guests can send any value, so a new
-field they may set goes through the `allowed_lead_form_opportunity_fields` hook, never straight from the request.
+`make_opportunity_from_lead_form`, the newsletter sign-up in `crm/crm/newsletter.py` (guest, POST) and the `crm.*`
+functions in `crm/public/js/website_utils.js` are called by website apps. Keep their arguments and behaviour backward
+compatible. Guests can send any value, so a new field they may set goes through the
+`allowed_lead_form_opportunity_fields` hook, never straight from the request.
 
 ## Permission checks in whitelisted methods
 
@@ -59,7 +60,8 @@ and `frappe.has_permission(…, throw=True)` for doctypes.
 
 ## Rules for changes
 
-- **Branch** from `version-15` and target `version-15` in pull requests.
+- **Branch** from `version-16` and target `version-16` in pull requests. A change that also applies to v15 goes to
+  `version-15` first and reaches `version-16` with the next forward merge.
 - **Style**: tabs, double quotes. ruff `check --fix` and ESLint (with ESLint Stylistic) fix code but don't reformat
   it, so line breaks are the author's choice (aim for 120 characters). Hug brackets, put `and`/`or` at the start of
   a continued line, and add a trailing comma after the last item of a multi-line call, list or dict. When a call or
@@ -70,7 +72,7 @@ and `frappe.has_permission(…, throw=True)` for doctypes.
 - **Cross-repo changes**: a pull request that needs an unmerged frappe change names that pull request in its
   description on a "Depends on" line; CI tests against its branch.
 - **Whitelisted methods**: new or changed ones get type hints that match what callers send (frappe validates them; see
-  [frappe's guide](https://github.com/ParaLogicTech/frappe/blob/version-15/AGENTS.md#type-hints-on-whitelisted-methods)).
+  [frappe's guide](https://github.com/ParaLogicTech/frappe/blob/version-16/AGENTS.md#type-hints-on-whitelisted-methods)).
 - **Patches** go in `crm/patches.txt` and must be idempotent. Keep old patches, including ones no longer listed in
   `patches.txt`: they are migration history, even when they no longer match today's schema. Only a patch whose
   imports fail gets fixed (point it at the new location) or removed, file and `patches.txt` entry together.

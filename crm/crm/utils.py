@@ -1,6 +1,7 @@
 import frappe
 from frappe.contacts.doctype.address.address import get_default_address
 from frappe.contacts.doctype.contact.contact import get_default_contact
+from frappe.permissions import is_system_user
 from frappe.utils import cint, cstr
 
 
@@ -135,7 +136,7 @@ def get_last_interaction(contact: str | None = None, lead: str | None = None):
 			"reference_doctype": "Lead",
 			"reference_name": lead,
 			"sent_or_received": "Received",
-		}, fields=["name", "content"], order_by="`creation` DESC", limit=1)
+		}, fields=["name", "content"], order_by="creation desc", limit=1)
 
 	last_communication = last_communication[0] if last_communication else None
 
@@ -148,7 +149,7 @@ def get_last_interaction(contact: str | None = None, lead: str | None = None):
 def get_last_issue_from_customer(customer_name):
 	issues = frappe.get_all("Issue", {
 		"customer": customer_name,
-	}, ["name", "subject", "customer"], order_by="`creation` DESC", limit=1)
+	}, ["name", "subject", "customer"], order_by="creation desc", limit=1)
 
 	return issues[0] if issues else None
 
@@ -176,6 +177,14 @@ def get_scheduled_employees_for_popup(communication_medium):
 	employee_emails = set([employee.user_id for employee in employees])
 
 	return employee_emails
+
+
+def has_app_permission():
+	"""Whether the user sees crm's icon on the home screen"""
+	if not is_system_user():
+		return False
+
+	return any(frappe.has_permission(doctype) for doctype in ("Lead", "Opportunity", "Appointment"))
 
 
 def strip_number(number):

@@ -87,7 +87,7 @@ class CallPopup {
 								<br>
 								<a
 									class="text-small text-muted"
-									href="/app/call-log/${this.call_log.name}">
+									href="/desk/call-log/${this.call_log.name}">
 									${__("View call log")}
 								</a>
 							`,
@@ -102,6 +102,7 @@ class CallPopup {
 		this.make_last_interaction_section();
 		this.dialog.$body.addClass("call-popup");
 		this.dialog.set_secondary_action(this.close_modal.bind(this));
+		this.dialog.set_secondary_action_label(__("Close"));
 		frappe.utils.play_sound("incoming-call");
 		this.dialog.show();
 	}
@@ -169,7 +170,7 @@ class CallPopup {
 				const issue_field = this.dialog.get_field("last_issue");
 				issue_field.set_value(issue.subject);
 				issue_field.$wrapper.append(`
-					<a class="text-medium" href="/app/issue?customer=${issue.customer}">
+					<a class="text-medium" href="/desk/issue?customer=${issue.customer}">
 						${__("View all issues from {0}", [issue.customer])}
 					</a>
 				`);

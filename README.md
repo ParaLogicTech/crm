@@ -5,11 +5,11 @@
 
 <div align="center">
 	<a target="_blank" href="#license" title="License: GPL v3"><img src="https://img.shields.io/badge/License-GPLv3-success.svg"></a>
-	<a target="_blank" href="https://www.python.org/downloads/" title="Python version"><img src="https://img.shields.io/badge/python-%3E=_3.11-success.svg"></a>
-	<a href="https://github.com/ParaLogicTech/crm/actions/workflows/server-tests.yml"><img src="https://github.com/ParaLogicTech/crm/actions/workflows/server-tests.yml/badge.svg?branch=version-15"></a>
-	<a href="https://codecov.io/gh/ParaLogicTech/crm"><img src="https://codecov.io/gh/ParaLogicTech/crm/branch/version-15/graph/badge.svg"></a>
+	<a target="_blank" href="https://www.python.org/downloads/" title="Python version"><img src="https://img.shields.io/badge/python-%3E=_3.14-success.svg"></a>
+	<a href="https://github.com/ParaLogicTech/crm/actions/workflows/server-tests.yml"><img src="https://github.com/ParaLogicTech/crm/actions/workflows/server-tests.yml/badge.svg?branch=version-16"></a>
+	<a href="https://codecov.io/gh/ParaLogicTech/crm"><img src="https://codecov.io/gh/ParaLogicTech/crm/branch/version-16/graph/badge.svg"></a>
 	<a href="https://github.com/ParaLogicTech/crm/actions/workflows/linters.yml"><img src="https://github.com/ParaLogicTech/crm/actions/workflows/linters.yml/badge.svg"></a>
-	<a href="https://github.com/ParaLogicTech/crm/actions/workflows/codeql.yml"><img src="https://github.com/ParaLogicTech/crm/actions/workflows/codeql.yml/badge.svg?branch=version-15"></a>
+	<a href="https://github.com/ParaLogicTech/crm/actions/workflows/codeql.yml"><img src="https://github.com/ParaLogicTech/crm/actions/workflows/codeql.yml/badge.svg?branch=version-16"></a>
 </div>
 
 > [!IMPORTANT]
@@ -49,7 +49,9 @@ server code.
   allowed_lead_form_opportunity_fields = ["lead_classification"]
   ```
 - **Newsletter**: `crm.subscribe_to_newsletter(opts, btn)` and `crm.bind_newsletter_subscription($input, $button, opts)`
-  subscribe an email address through frappe's newsletter.
+  add an email address to a frappe Email Group ("Website" unless one is given), after a confirmation email if the
+  group requires it. Any other group has to exist already. To write and send newsletters to the group, install
+  [frappe's newsletter app](https://github.com/frappe/newsletter).
 
 The arguments each function takes are documented in [website_utils.js](crm/public/js/website_utils.js).
 
@@ -69,11 +71,11 @@ crm requires [ParaLogic's frappe fork](https://github.com/ParaLogicTech/frappe);
 Create a bench from the fork as described in its README, then:
 
 ```bash
-bench get-app https://github.com/ParaLogicTech/crm --branch version-15
+bench get-app https://github.com/ParaLogicTech/crm --branch version-16
 bench --site <site> install-app crm
 ```
 
-Python 3.11+. `version-15` is the only maintained branch.
+Python 3.14+ and Node 24+. For frappe v15, use the `version-15` branch.
 
 ## Origin
 
@@ -90,7 +92,7 @@ has developed it further since. Stock ERPNext's CRM documentation describes wher
 
 ## Contributing
 
-1. Branch from `version-15` and open a pull request against `version-15` on this repository.
+1. Branch from `version-16` and open a pull request against `version-16` on this repository.
 2. Run `pre-commit install` once in your checkout. ruff and ESLint fix what they can and keep the layout you write;
    there is no formatter.
 3. Add or update tests: the test suite is maintained and must pass in CI. Run it on a site with frappe and crm
@@ -105,10 +107,10 @@ has developed it further since. Stock ERPNext's CRM documentation describes wher
 
 ## Releases
 
-Versions are `15.MINOR.PATCH`, numbered by this repository (not ERPNext's). On each day with new merges into
-`version-15`, the Prepare Release workflow opens a release pull request:
+Versions are `16.MINOR.PATCH`, numbered by this repository (not ERPNext's). On each day with new merges into
+`version-16`, the Prepare Release workflow opens a release pull request:
 - a minor release when a merged pull request's title starts with `feat`, a patch release otherwise;
-- the merged pull requests' release notes, collected into `crm/change_log/v15/v15_MINOR_PATCH.md`. Edit them in the
+- the merged pull requests' release notes, collected into `crm/change_log/v16/v16_MINOR_PATCH.md`. Edit them in the
   release pull request if needed, keeping each item on one line (GitHub's release page shows every line break).
   System Managers see them after their site is updated.
 

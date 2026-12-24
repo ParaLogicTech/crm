@@ -16,14 +16,16 @@
   }
  ],
  "istable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2023-11-28 21:35:17.172894",
+ "modified": "2026-12-22 03:39:41.255682",
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "Contract Template Fulfilment Terms",
  "owner": "Administrator",
  "permissions": [],
- "sort_field": "modified",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
  "track_changes": 1

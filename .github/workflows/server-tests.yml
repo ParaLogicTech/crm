@@ -3,7 +3,7 @@ name: Server
 on:
   push:
     branches:
-      - version-15
+      - version-16
     paths-ignore:
       - "**.md"
   pull_request:
@@ -20,7 +20,7 @@ on:
         type: string
       frappe_branch:
         description: "Frappe branch"
-        default: "version-15"
+        default: "version-16"
         type: string
 
 concurrency:
@@ -36,13 +36,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
-    # As in the frappe fork's CI, only version-15's runs (pushes, the weekly run) collect coverage
+    # As in the frappe fork's CI, only version-16's runs (pushes, the weekly run) collect coverage
     env:
-      WITH_COVERAGE: ${{ github.ref == 'refs/heads/version-15' && github.event_name != 'pull_request' }}
+      WITH_COVERAGE: ${{ github.ref == 'refs/heads/version-16' && github.event_name != 'pull_request' }}
 
     services:
       mariadb:
-        image: mariadb:10.6.24
+        image: mariadb:11.8
         env:
           MARIADB_ROOT_PASSWORD: root
         ports:
@@ -110,7 +110,7 @@ jobs:
 
     services:
       mariadb:
-        image: mariadb:10.6.24
+        image: mariadb:11.8
         env:
           MARIADB_ROOT_PASSWORD: root
         ports:

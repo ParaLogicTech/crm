@@ -1,0 +1,24 @@
+{
+ "app": "crm",
+ "creation": "2026-12-22 03:40:22.538049",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "handshake",
+   "link_to": "CRM",
+   "link_type": "Workspace",
+   "title": "CRM"
+  }
+ ],
+ "modified": "2026-12-24 14:14:25.214731",
+ "modified_by": "Administrator",
+ "mount_on": "erpnext",
+ "name": "crm",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}
