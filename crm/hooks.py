@@ -87,6 +87,8 @@ sounds = [
 	{"name": "call-disconnect", "src": "/assets/crm/sounds/call-disconnect.mp3", "volume": 0.2},
 ]
 
+get_blocked_recipients = ["crm.crm.do_not_contact.get_blocked_recipients"]
+
 user_data_fields = [
 	{
 		"doctype": "Lead",
