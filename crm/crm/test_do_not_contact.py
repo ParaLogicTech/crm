@@ -39,6 +39,11 @@ class TestDoNotContact(CRMTestCase):
 
 		self.assertEqual(get_blocked_recipients([NUMBER], "SMS", "Opportunity", opportunity.name), [NUMBER])
 
+		# the party's deletion doesn't stop the form from loading
+		frappe.db.delete("Lead", {"name": lead.name})
+		frappe.clear_document_cache("Lead", lead.name)
+		self.assertFalse(opportunity.is_do_not_contact())
+
 	def test_shared_number(self):
 		make_lead(mobile_no=NUMBER, email_id=EMAIL, do_not_contact=1)
 		other_lead = make_lead(mobile_no=NUMBER)

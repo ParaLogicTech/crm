@@ -5,15 +5,16 @@ import frappe
 from frappe.utils import cint
 from frappe.utils.blocked_recipients import match_recipients
 
-from crm.crm.utils import get_phone_number_formats
-
 # Sent to many people, so not about one party
 bulk_doctypes = ("SMS Center", "Newsletter", "Email Campaign")
 
 party_fields = ("customer", "lead", "party_name", "party")
-contact_fields = {
-	"Email": ("contact_email", "receiver_contact_email"),
-	"Phone": ("contact_mobile", "contact_phone", "receiver_contact_mobile", "receiver_contact_phone"),
+
+# Contact fields of a document start with these. The hook adds other apps' prefixes.
+contact_prefixes = ("customer_contact", "secondary_contact", "receiver_contact")
+contact_suffixes = {
+	"Email": ("email",),
+	"Phone": ("mobile", "mobile_2", "phone"),
 }
 
 
@@ -23,7 +24,7 @@ def get_blocked_recipients(message):
 
 
 def get_blocked_party_recipients(party_type, message, get_more_parties=None):
-	"""Recipients who are a Do Not Contact party of the message, or that party's contact in the document.
+	"""Recipients who are a Do Not Contact party in the message's document, or that party's contact in it.
 	Others in the document, like its insurance company or supplier, can still be contacted."""
 	if is_bulk_message(message):
 		return match_party_contacts(party_type, message.recipients, message.medium)
@@ -33,20 +34,27 @@ def get_blocked_party_recipients(party_type, message, get_more_parties=None):
 	if get_more_parties:
 		parties.update(get_more_parties(message, doc))
 
-	blocked_parties = get_do_not_contact_parties(party_type, parties)
-	blocked_others = get_do_not_contact_parties(party_type, other_parties - parties)
-	if not blocked_parties and not blocked_others:
+	blocked_parties = set(get_do_not_contact_parties(party_type, parties | other_parties))
+	if not blocked_parties:
 		return []
 
-	doc_contacts = match_doc_contacts(doc, message.recipients, message.medium)
-	blocked = set()
-	if blocked_parties:
-		blocked |= doc_contacts | match_party_contacts(party_type, message.recipients, message.medium, blocked_parties)
-	if blocked_others:
-		others = match_party_contacts(party_type, message.recipients, message.medium, blocked_others)
-		blocked |= others - doc_contacts
+	blocked_contacts = []
+	allowed_contacts = []
+	for owners, contacts in get_doc_contacts(party_type, doc, parties, other_parties, message.medium):
+		if owners & blocked_parties:
+			blocked_contacts += contacts
+		elif owners:
+			allowed_contacts += contacts
 
-	return blocked
+	def match_party(names):
+		return match_party_contacts(party_type, message.recipients, message.medium, list(names)) if names else set()
+
+	def match_contacts(contacts):
+		return match_recipients(message.recipients, message.medium, lambda formats: contacts)
+
+	# a number shared with another party of the document is still that party's contact
+	blocked_others = match_party(blocked_parties - parties) - match_contacts(allowed_contacts)
+	return match_party(blocked_parties & parties) | match_contacts(blocked_contacts) | blocked_others
 
 
 def is_bulk_message(message):
@@ -97,13 +105,44 @@ def get_do_not_contact_parties(party_type, parties):
 	return frappe.get_all(party_type, filters={"name": ["in", list(parties)], "do_not_contact": 1}, pluck="name")
 
 
-def match_doc_contacts(doc, recipients, medium):
-	# in buying documents these are the supplier's
-	if not doc or doc.meta.has_field("supplier"):
-		return set()
+def get_doc_contacts(party_type, doc, parties, other_parties, medium):
+	"""Contacts in the document, with the parties they belong to"""
+	if not doc:
+		return []
 
-	fields = contact_fields["Email" if medium == "Email" else "Phone"]
-	return match_recipients(recipients, medium, lambda formats: [doc.get(f) for f in fields])
+	def get_values(prefix):
+		suffixes = contact_suffixes["Email" if medium == "Email" else "Phone"]
+		return [d for d in (doc.get(f"{prefix}_{suffix}") for suffix in suffixes) if d]
+
+	bill_to = {doc.get("bill_to")} & other_parties
+	contacts = [(bill_to, get_values("billing_contact"))]
+	for prefix in (*contact_prefixes, *frappe.get_hooks("party_contact_field_prefixes")):
+		contacts.append((parties, get_values(prefix)))
+
+	# with a separate customer contact, this one is the supplier's
+	if not doc.meta.has_field("customer_contact_person"):
+		owners = get_contact_owners(party_type, doc, parties, other_parties)
+		contacts.append((owners, get_values("contact")))
+
+	return contacts
+
+
+def get_contact_owners(party_type, doc, parties, other_parties):
+	if doc.get("contact_person"):
+		linked_parties = frappe.get_all("Dynamic Link", filters={
+			"parenttype": "Contact",
+			"parent": doc.contact_person,
+			"link_doctype": party_type,
+			"link_name": ["in", list(parties | other_parties)],
+		}, pluck="link_name")
+		if linked_parties:
+			return set(linked_parties)
+
+	# the contact is the billing customer's, unless that one has its own fields
+	if doc.get("bill_to") and not doc.meta.has_field("billing_contact_person"):
+		return {doc.bill_to} & (parties | other_parties)
+
+	return parties
 
 
 def match_party_contacts(party_type, recipients, medium, parties=None):
@@ -113,7 +152,6 @@ def match_party_contacts(party_type, recipients, medium, parties=None):
 			contact_table, contact_field = "Contact Email", "email_id"
 			fields = ["email_id"]
 		else:
-			formats = list(set(formats).union(*(get_phone_number_formats(d) for d in formats)))
 			contact_table, contact_field = "Contact Phone", "phone"
 			fields = ["mobile_no", "mobile_no_2", "phone", "phone_no"]
 

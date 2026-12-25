@@ -263,8 +263,7 @@ class Opportunity(StatusUpdater):
 		if not self.opportunity_from or not self.party_name:
 			return False
 
-		party = frappe.get_cached_doc(self.opportunity_from, self.party_name)
-		return bool(party.get("do_not_contact"))
+		return bool(frappe.get_cached_value(self.opportunity_from, self.party_name, "do_not_contact"))
 
 
 @frappe.whitelist()
