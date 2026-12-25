@@ -82,6 +82,13 @@ $.extend(crm.utils, {
 		}
 	},
 
+	set_do_not_contact_headline: function(frm, do_not_contact) {
+		frm.layout.message.find(".do-not-contact").closest(".form-message").remove();
+		if (do_not_contact) {
+			frm.dashboard.set_headline(`<span class="do-not-contact">${__("Do Not Contact")}</span>`, "red");
+		}
+	},
+
 	set_as_lost_dialog: function(frm) {
 		let dialog = new frappe.ui.Dialog({
 			title: __("Mark As Lost"),
