@@ -57,6 +57,12 @@ class TestSMSCenterReceivers(CRMTestCase):
 		self.assertFalse([r for r in receivers if "Without Mobile" in r or r.endswith("03001110005")])
 		self.assertTrue(sms_center.is_promotional)
 
+	def test_do_not_contact_leads(self):
+		make_lead(lead_name="_Test SMS Do Not Contact", mobile_no="03001110014", do_not_contact=1)
+
+		receiver_list = get_receiver_list("All Lead (Open)").receiver_list
+		self.assertNotIn("03001110014", receiver_list)
+
 	def test_sales_persons(self):
 		sales_person = make_sales_person(contact_mobile="03001110006")
 		without_mobile = make_sales_person()

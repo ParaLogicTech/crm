@@ -19,6 +19,7 @@ crm.Opportunity = class Opportunity extends frappe.ui.form.Controller {
 		this.update_dynamic_fields();
 		this.set_sales_person_from_user();
 		this.setup_buttons();
+		this.set_do_not_contact_headline();
 	}
 
 	setup_buttons() {
@@ -141,7 +142,27 @@ crm.Opportunity = class Opportunity extends frappe.ui.form.Controller {
 	}
 
 	party_name() {
+		this.set_do_not_contact_headline();
 		return this.get_customer_details();
+	}
+
+	set_do_not_contact_headline() {
+		if (!this.frm.doc.__islocal) {
+			crm.utils.set_do_not_contact_headline(this.frm, this.frm.doc.__onload?.do_not_contact);
+			return;
+		}
+
+		let {opportunity_from, party_name} = this.frm.doc;
+		if (!opportunity_from || !party_name) {
+			crm.utils.set_do_not_contact_headline(this.frm, false);
+			return;
+		}
+
+		frappe.db.get_value(opportunity_from, party_name, "do_not_contact").then((r) => {
+			if (this.frm.doc.party_name == party_name) {
+				crm.utils.set_do_not_contact_headline(this.frm, r.message?.do_not_contact);
+			}
+		});
 	}
 
 	get_customer_details() {
