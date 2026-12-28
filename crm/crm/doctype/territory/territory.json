@@ -108,11 +108,10 @@
  "idx": 1,
  "is_tree": 1,
  "links": [],
- "modified": "2026-10-31 19:42:19.689097",
+ "modified": "2026-12-28 16:48:25.332990",
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "Territory",
- "name_case": "Title Case",
  "naming_rule": "By fieldname",
  "nsm_parent_field": "parent_territory",
  "owner": "Administrator",
@@ -164,6 +163,11 @@
   {
    "read": 1,
    "role": "Stock User"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts User"
   }
  ],
  "row_format": "Dynamic",
