@@ -96,7 +96,11 @@ and `frappe.has_permission(…, throw=True)` for doctypes.
   describe the change: that belongs in the pull request.
 - **Names**: name functions for what they do (`set_default_dimensions`, not `update_dimension`). A variable means what
   its name says: don't fold extra conditions into it (`has_company` stays "has a company field"). Put hardcoded
-  exceptions in a short, named list (`exclude_doctypes`) so they can be extended.
+  exceptions in a short, named list (`exclude_doctypes`) so they can be extended. Use the words the app already uses.
+  In shared code or on a shared DocType, a feature's functions and fields carry its name.
+- **Existing helpers**: search for one before writing it, also under a similar name.
+- **Behaviour that differs per DocType**: a method on the base controller with the usual answer, overridden in the
+  DocTypes that differ, instead of checking `doc.doctype` in shared code.
 - **Module layout**: classes first, module-level functions below them. A function goes below the code that calls it
   (`validate_budget_against` above `get_budget_against_doctypes`).
 - **Status updates**: a document that affects another's status notifies it, and the other document decides and sets
