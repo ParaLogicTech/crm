@@ -12,7 +12,7 @@ from crm.crm.utils import get_last_interaction
 from crm.tests.utils import CRMTestCase, get_user_without_roles
 
 # Links to ERPNext DocTypes, which don't exist on a site with only crm
-test_ignore = ["Employee"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Employee"]
 
 
 class TestCallerMatching(CRMTestCase):

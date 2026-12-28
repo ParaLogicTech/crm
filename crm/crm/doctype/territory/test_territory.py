@@ -7,9 +7,7 @@ from frappe.utils.nestedset import NestedSetChildExistsError
 from crm.crm.doctype.territory.territory import get_territory_subtree
 from crm.tests.utils import CRMTestCase
 
-test_records = frappe.get_test_records("Territory")
-
-test_ignore = ["Item Group"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Item Group"]
 
 
 class TestTerritory(CRMTestCase):

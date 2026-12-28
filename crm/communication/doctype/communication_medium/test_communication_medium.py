@@ -2,11 +2,11 @@
 # See license.txt
 
 # import frappe
-import unittest
+from frappe.tests import IntegrationTestCase
 
 # Links to ERPNext DocTypes, which don't exist on a site with only crm
-test_ignore = ["Employee Group", "Supplier"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Employee Group", "Supplier"]
 
 
-class TestCommunicationMedium(unittest.TestCase):
+class TestCommunicationMedium(IntegrationTestCase):
 	pass

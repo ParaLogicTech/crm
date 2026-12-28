@@ -2,6 +2,8 @@
 # License: GNU General Public License v3. See license.txt
 
 
-import frappe
+from frappe.tests import IntegrationTestCase
 
-test_records = frappe.get_test_records("Industry Type")
+
+class TestIndustryType(IntegrationTestCase):
+	pass

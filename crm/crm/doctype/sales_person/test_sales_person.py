@@ -14,9 +14,7 @@ from crm.crm.doctype.sales_person.sales_person import (
 )
 from crm.tests.utils import CRMTestCase
 
-test_records = frappe.get_test_records("Sales Person")
-
-test_ignore = ["Item Group"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Item Group"]
 
 
 class TestSalesPerson(CRMTestCase):

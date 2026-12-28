@@ -7,7 +7,7 @@ inputs:
     default: "ParaLogicTech/frappe"
   frappe_branch:
     description: "Frappe branch"
-    default: "version-15"
+    default: "version-16"
   github_token:
     description: "Token to read this PR's description and the frappe PR it depends on"
     required: true
@@ -21,12 +21,12 @@ runs:
     - name: Setup Python
       uses: actions/setup-python@v7
       with:
-        python-version: "3.11"
+        python-version: "3.14"
 
     - name: Setup Node
       uses: actions/setup-node@v7
       with:
-        node-version: 22
+        node-version: 24
         check-latest: true
 
     - name: Cache pip
@@ -50,20 +50,20 @@ runs:
         restore-keys: |
           ${{ runner.os }}-yarn-
 
-    # Redis comes from Ubuntu and is started by `bench start`, as in frappe's CI
+    # Redis comes from Ubuntu and is started by `bench start`, as in frappe's CI. frappe v16 builds mysqlclient
     - name: Install System Dependencies
       shell: bash
-      run: sudo apt-get update && sudo apt-get install -y redis-server mariadb-client
+      run: sudo apt-get update && sudo apt-get install -y redis-server mariadb-client libmariadb-dev pkg-config
 
     # A PR that needs an unmerged frappe change names it in its description: "Depends on ParaLogicTech/frappe#123".
     # The description is read when the job runs (not from the event), so a re-run picks up an edited description.
-    # Once the frappe PR is merged, its branch may be deleted, so version-15 is used again.
+    # Once the frappe PR is merged, its branch may be deleted, so version-16 is used again.
     - name: Find Frappe Branch
       id: frappe
       shell: bash
       run: |
         repo="${INPUT_REPO:-ParaLogicTech/frappe}"
-        branch="${INPUT_BRANCH:-version-15}"
+        branch="${INPUT_BRANCH:-version-16}"
 
         if [ -n "${PR_NUMBER}" ]; then
           body=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq ".body // \"\"")

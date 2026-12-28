@@ -1,2 +1,7 @@
 @import "./call_popup";
 @import "./appointment_slots";
+
+// Address Templates have line breaks between their tags, which read-only Text Editor fields would show
+.frappe-control[data-fieldtype="Text Editor"][data-fieldname*="address"] .ql-editor.read-mode {
+	white-space: normal;
+}

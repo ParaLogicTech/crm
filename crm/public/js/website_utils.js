@@ -31,7 +31,7 @@ Object.assign(crm, {
 	subscribe_to_newsletter: function(opts, btn) {
 		return frappe.call({
 			type: "POST",
-			method: "frappe.email.doctype.newsletter.newsletter.subscribe",
+			method: "crm.crm.newsletter.subscribe",
 			btn: btn,
 			args: {
 				email: opts.email,
@@ -93,7 +93,7 @@ Object.assign(crm, {
 				opts.error && opts.error();
 			};
 
-			erpnext.subscribe_to_newsletter({
+			crm.subscribe_to_newsletter({
 				email: email,
 				email_group: opts.email_group,
 				callback: (r) => {

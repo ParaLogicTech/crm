@@ -20,4 +20,4 @@ to [ParaLogicTech/frappe](https://github.com/ParaLogicTech/frappe/security/advis
 
 ## Supported versions
 
-Only the `version-15` branch receives security fixes.
+The `version-15` and `version-16` branches receive security fixes.

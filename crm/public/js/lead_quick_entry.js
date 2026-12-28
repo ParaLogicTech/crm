@@ -6,76 +6,76 @@ frappe.ui.form.LeadQuickEntryForm = class LeadQuickEntryForm extends frappe.ui.f
 	render_dialog() {
 		let additional_fields = this.get_lead_fields();
 		let additional_fieldnames = additional_fields.map(f => f.fieldname);
-		this.mandatory = this.mandatory.filter(f => !additional_fieldnames.includes(f.fieldname));
-		this.mandatory = this.mandatory.filter(d => d.fieldname != "status");
-		this.mandatory = this.mandatory.concat(additional_fields);
+		this.docfields = this.docfields.filter(f => !additional_fieldnames.includes(f.fieldname));
+		this.docfields = this.docfields.filter(d => d.fieldname != "status");
+		this.docfields = this.docfields.concat(additional_fields);
 		super.render_dialog();
-		this.setup_events();
+		this.setup_field_events();
 		this.set_sales_person_from_user();
 	}
 
-	setup_events() {
+	setup_field_events() {
 		let me = this;
 
-		if (me.dialog.fields_dict["tax_id"]) {
-			me.dialog.fields_dict["tax_id"].df.onchange = () => {
-				var value = me.dialog.get_value("tax_id");
+		if (me.fields_dict["tax_id"]) {
+			me.fields_dict["tax_id"].df.onchange = () => {
+				var value = me.get_value("tax_id");
 				value = frappe.regional.get_formatted_tax_id(value);
-				me.dialog.doc.tax_id = value;
-				me.dialog.get_field("tax_id").refresh();
-				frappe.regional.validate_duplicate_tax_id(me.dialog.doc, "tax_id");
+				me.doc.tax_id = value;
+				me.get_field("tax_id").refresh();
+				frappe.regional.validate_duplicate_tax_id(me.doc, "tax_id");
 			};
 		}
 
-		if (me.dialog.fields_dict["tax_cnic"]) {
-			me.dialog.fields_dict["tax_cnic"].df.onchange = () => {
-				var value = me.dialog.get_value("tax_cnic");
+		if (me.fields_dict["tax_cnic"]) {
+			me.fields_dict["tax_cnic"].df.onchange = () => {
+				var value = me.get_value("tax_cnic");
 				value = frappe.regional.get_formatted_cnic(value);
-				me.dialog.doc.tax_cnic = value;
-				me.dialog.get_field("tax_cnic").refresh();
-				frappe.regional.validate_duplicate_tax_id(me.dialog.doc, "tax_cnic");
+				me.doc.tax_cnic = value;
+				me.get_field("tax_cnic").refresh();
+				frappe.regional.validate_duplicate_tax_id(me.doc, "tax_cnic");
 			};
 		}
 
-		if (me.dialog.fields_dict["tax_strn"]) {
-			me.dialog.fields_dict["tax_strn"].df.onchange = () => {
-				var value = me.dialog.get_value("tax_strn");
+		if (me.fields_dict["tax_strn"]) {
+			me.fields_dict["tax_strn"].df.onchange = () => {
+				var value = me.get_value("tax_strn");
 				value = frappe.regional.get_formatted_strn(value);
-				me.dialog.doc.tax_strn = value;
-				me.dialog.get_field("tax_strn").refresh();
-				frappe.regional.validate_duplicate_tax_id(me.dialog.doc, "tax_strn");
+				me.doc.tax_strn = value;
+				me.get_field("tax_strn").refresh();
+				frappe.regional.validate_duplicate_tax_id(me.doc, "tax_strn");
 			};
 		}
 
-		if (me.dialog.fields_dict["mobile_no"]) {
-			me.dialog.fields_dict["mobile_no"].df.onchange = () => {
-				var value = me.dialog.get_value("mobile_no");
+		if (me.fields_dict["mobile_no"]) {
+			me.fields_dict["mobile_no"].df.onchange = () => {
+				var value = me.get_value("mobile_no");
 				value = frappe.regional.get_formatted_mobile_no(value);
-				me.dialog.doc.mobile_no = value;
-				me.dialog.get_field("mobile_no").refresh();
+				me.doc.mobile_no = value;
+				me.get_field("mobile_no").refresh();
 			};
 		}
 
-		if (me.dialog.fields_dict["mobile_no_2"]) {
-			me.dialog.fields_dict["mobile_no_2"].df.onchange = () => {
-				var value = me.dialog.get_value("mobile_no_2");
+		if (me.fields_dict["mobile_no_2"]) {
+			me.fields_dict["mobile_no_2"].df.onchange = () => {
+				var value = me.get_value("mobile_no_2");
 				value = frappe.regional.get_formatted_mobile_no(value);
-				me.dialog.doc.mobile_no_2 = value;
-				me.dialog.get_field("mobile_no_2").refresh();
+				me.doc.mobile_no_2 = value;
+				me.get_field("mobile_no_2").refresh();
 			};
 		}
 	}
 
 	set_sales_person_from_user() {
 		var me = this;
-		if (!me.dialog.get_field("sales_person") || me.dialog.doc.sales_person || !me.dialog.doc.__islocal) {
+		if (!me.get_field("sales_person") || me.doc.sales_person || !me.doc.__islocal) {
 			return;
 		}
 
 		crm.utils.get_sales_person_from_user(sales_person => {
 			if (sales_person) {
-				me.dialog.doc.sales_person = sales_person;
-				me.dialog.get_field("sales_person").refresh();
+				me.doc.sales_person = sales_person;
+				me.get_field("sales_person").refresh();
 			}
 		});
 	}

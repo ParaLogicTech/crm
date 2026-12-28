@@ -3,12 +3,11 @@ name: Server
 on:
   push:
     branches:
-      - version-15
+      - version-16
     paths-ignore:
       - "**.md"
+  # Always starts on PRs, since a required check that never reports blocks merging: see the changes job
   pull_request:
-    paths-ignore:
-      - "**.md"
   schedule:
     # Weekly, Sunday 00:00 UTC, to catch frappe changes that break crm
     - cron: "0 0 * * 0"
@@ -20,7 +19,7 @@ on:
         type: string
       frappe_branch:
         description: "Frappe branch"
-        default: "version-15"
+        default: "version-16"
         type: string
 
 concurrency:
@@ -31,18 +30,45 @@ permissions:
   contents: read
 
 jobs:
+  # Docs-only PRs skip the jobs below, and GitHub counts a skipped job as passed. If this job fails, they run.
+  changes:
+    name: Detect Changes
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      docs_only: ${{ steps.files.outputs.docs_only }}
+
+    steps:
+      - name: Check for changes other than docs
+        id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILES_URL: repos/${{ github.repository }}/pulls/${{ github.event.number }}/files
+        run: |
+          files=$(gh api --paginate "$FILES_URL" --jq '.[] | .filename, (.previous_filename // empty)')
+          echo "$files"
+
+          if [ -n "$files" ] && ! grep -qv '\.md$' <<< "$files"; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          fi
+
   test:
     name: Unit Tests
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
-    # As in the frappe fork's CI, only version-15's runs (pushes, the weekly run) collect coverage
+    # As in the frappe fork's CI, only version-16's runs (pushes, the weekly run) collect coverage
     env:
-      WITH_COVERAGE: ${{ github.ref == 'refs/heads/version-15' && github.event_name != 'pull_request' }}
+      WITH_COVERAGE: ${{ github.ref == 'refs/heads/version-16' && github.event_name != 'pull_request' }}
 
     services:
       mariadb:
-        image: mariadb:10.6.24
+        image: mariadb:11.8
         env:
           MARIADB_ROOT_PASSWORD: root
         ports:
@@ -104,13 +130,16 @@ jobs:
   # existing schema, which the tests can't check (a fresh install marks every patch as done).
   patch:
     name: Patch
-    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000') }}
+    needs: changes
+    if: >-
+      ${{ !cancelled() && needs.changes.outputs.docs_only != 'true'
+      && (github.event_name == 'pull_request' || (github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
     services:
       mariadb:
-        image: mariadb:10.6.24
+        image: mariadb:11.8
         env:
           MARIADB_ROOT_PASSWORD: root
         ports:

@@ -1,4 +1,4 @@
-# Coverage is collected on version-15's runs only, not on PRs (see server-tests.yml), and reported, not enforced
+# Coverage is collected on version-16's runs only, not on PRs (see server-tests.yml), and reported, not enforced
 coverage:
   status:
     project:

@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "autoname": "Prompt",
  "creation": "2019-06-05 11:48:30.572795",
  "doctype": "DocType",
@@ -56,7 +57,9 @@
    "options": "Communication Medium Timeslot"
   }
  ],
- "modified": "2020-03-03 15:37:16.036433",
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-22 03:39:40.650961",
  "modified_by": "Administrator",
  "module": "Communication",
  "name": "Communication Medium",
@@ -75,7 +78,9 @@
    "write": 1
   }
  ],
- "sort_field": "modified",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
  "sort_order": "ASC",
+ "states": [],
  "track_changes": 1
 }

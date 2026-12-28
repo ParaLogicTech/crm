@@ -50,7 +50,7 @@ frappe.ui.form.on("Communication", {
 						frm.reload_doc();
 						frappe.show_alert({
 							message: __("Opportunity {0} created",
-								['<a href="/app/opportunity/' + r.message + '">' + r.message + "</a>"]),
+								['<a href="/desk/opportunity/' + r.message + '">' + r.message + "</a>"]),
 							indicator: "green",
 						});
 					}

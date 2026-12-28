@@ -6,7 +6,7 @@ from crm.crm.doctype.appointment.appointment import (
 	get_customer_details_for_form,
 )
 from crm.crm.doctype.opportunity.opportunity import make_opportunity_from_lead_form
-from crm.crm.utils import get_contact_details
+from crm.crm.utils import get_contact_details, has_app_permission
 from crm.tests.utils import CRMTestCase, get_user_without_roles
 
 
@@ -27,3 +27,10 @@ class TestPermissions(CRMTestCase):
 
 		frappe.set_user("Guest")
 		frappe.is_whitelisted(make_opportunity_from_lead_form)
+
+	def test_home_screen_icon(self):
+		self.addCleanup(frappe.set_user, "Administrator")
+		self.assertTrue(has_app_permission())
+
+		frappe.set_user(get_user_without_roles())
+		self.assertFalse(has_app_permission())

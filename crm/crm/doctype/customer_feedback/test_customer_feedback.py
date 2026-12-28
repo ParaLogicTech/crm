@@ -16,7 +16,7 @@ from crm.crm.doctype.sales_person.test_sales_person import make_sales_person
 from crm.tests.utils import CRMTestCase, get_user_without_roles
 
 # Links to ERPNext DocTypes, which don't exist on a site with only crm
-test_ignore = ["Employee"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Employee"]
 
 
 class TestCustomerFeedback(CRMTestCase):
