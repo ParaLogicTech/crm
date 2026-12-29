@@ -34,6 +34,9 @@ class Opportunity(StatusUpdater):
 	def get_feed(self):
 		return _("From {0}").format(self.get("customer_name") or self.get("party_name"))
 
+	def onload(self):
+		self.set_onload("do_not_contact", self.is_do_not_contact())
+
 	def validate(self):
 		self.set_missing_values()
 		self.validate_contact_no()
@@ -251,7 +254,16 @@ class Opportunity(StatusUpdater):
 		})
 
 	def trigger_recall_lost_opportunity(self):
+		if self.is_do_not_contact():
+			return
+
 		self.run_method("notify_recall_lost_opportunity")
+
+	def is_do_not_contact(self):
+		if not self.opportunity_from or not self.party_name:
+			return False
+
+		return bool(frappe.get_cached_value(self.opportunity_from, self.party_name, "do_not_contact"))
 
 
 @frappe.whitelist()

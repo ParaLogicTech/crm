@@ -6,6 +6,7 @@ from frappe import _
 from frappe.core.doctype.sms_settings.sms_settings import clean_receiver_number, send_sms
 from frappe.model.document import Document
 from frappe.utils import cint, cstr, get_datetime, now_datetime
+from frappe.utils.blocked_recipients import get_blocked_recipients
 
 # Receivers that come from ERPNext DocTypes, which a site with only crm doesn't have
 erpnext_send_to_doctypes = {
@@ -87,13 +88,13 @@ class SMSCenter(Document):
 				order by sp.name
 			""")
 
+		receivers = [(name, clean_receiver_number(number, format_sms=True)) for name, number in receivers]
+		blocked = set(get_blocked_recipients([number for _name, number in receivers], "SMS", "SMS Center"))
+
 		numbers_visited = set()
 		receiver_list = []
-		for r in receivers:
-			name, number = r
-			number = clean_receiver_number(number, format_sms=True)
-
-			if not number or number in numbers_visited:
+		for name, number in receivers:
+			if not number or number in numbers_visited or number in blocked:
 				continue
 
 			if name:

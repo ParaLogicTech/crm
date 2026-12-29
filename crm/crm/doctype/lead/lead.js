@@ -24,6 +24,8 @@ crm.LeadController = class LeadController extends frappe.ui.form.Controller {
 		} else {
 			frappe.contacts.clear_address_and_contact(this.frm);
 		}
+
+		crm.utils.set_do_not_contact_headline(this.frm, this.frm.doc.do_not_contact);
 	}
 
 	validate() {
@@ -87,6 +89,10 @@ crm.LeadController = class LeadController extends frappe.ui.form.Controller {
 	tax_strn() {
 		frappe.regional.format_strn(this.frm, "tax_strn");
 		frappe.regional.validate_duplicate_tax_id(this.frm.doc, "tax_strn");
+	}
+
+	do_not_contact() {
+		crm.utils.set_do_not_contact_headline(this.frm, this.frm.doc.do_not_contact);
 	}
 
 	mobile_no() {

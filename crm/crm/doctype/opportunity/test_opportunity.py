@@ -475,6 +475,25 @@ class TestOpportunity(CRMTestCase):
 		self.assertNotIn(not_due.name, recalled)
 		self.assertNotIn(already_recalled.name, recalled)
 
+	def test_do_not_contact_opportunity_is_not_recalled(self):
+		lead = make_lead()
+		opportunity = make_opportunity(party_name=lead.name)
+
+		with patch.object(Opportunity, "run_method") as run_method:
+			opportunity.trigger_recall_lost_opportunity()
+		run_method.assert_called_once_with("notify_recall_lost_opportunity")
+
+		lead.reload()
+		lead.do_not_contact = 1
+		lead.save()
+
+		with patch.object(Opportunity, "run_method") as run_method:
+			opportunity.trigger_recall_lost_opportunity()
+		run_method.assert_not_called()
+
+		opportunity.run_method("onload")
+		self.assertTrue(opportunity.get_onload("do_not_contact"))
+
 
 class TestOpportunityLeadForm(CRMTestCase):
 	def tearDown(self):

@@ -34,6 +34,8 @@
   "column_break_28",
   "fax",
   "website",
+  "do_not_contact",
+  "do_not_contact_reason",
   "address_section",
   "address_line1",
   "address_line2",
@@ -418,13 +420,26 @@
    "label": "More Addresses and Contacts",
    "oldfieldtype": "Column Break",
    "options": "fa fa-map-marker"
+  },
+  {
+   "default": "0",
+   "fieldname": "do_not_contact",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Do Not Contact"
+  },
+  {
+   "depends_on": "do_not_contact",
+   "fieldname": "do_not_contact_reason",
+   "fieldtype": "Small Text",
+   "label": "Do Not Contact Reason"
   }
  ],
  "icon": "fa fa-user",
  "idx": 5,
  "image_field": "image",
  "links": [],
- "modified": "2026-09-12 17:57:28.772934",
+ "modified": "2026-12-25 20:17:04.294078",
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "Lead",
